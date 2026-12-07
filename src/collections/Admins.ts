@@ -23,7 +23,7 @@ export const Admins: CollectionConfig = {
         { label: 'Events Editor — events, locations and event links', value: 'event_editor' },
         { label: 'Gallery Editor — photos, videos and captions', value: 'gallery_editor' },
       ],
-      access: { update: isSuperAdmin },
+      access: { update: isSuperAdminField },
     },
     {
       name: 'superAdminOffice', type: 'select', label: 'Super Admin designation', unique: true,
