@@ -1,4 +1,7 @@
-
+db: postgresAdapter({
+  pool: { connectionString: process.env.DATABASE_URL },
+  migrationDir: path.resolve(dirname, 'migrations'),
+}),
 import path from 'path'
 import { buildConfig } from 'payload'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
