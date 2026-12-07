@@ -1,5 +1,8 @@
 import type { CollectionConfig } from 'payload'
-import { isSuperAdmin } from '@/lib/admin-roles'
+import {
+  isSuperAdmin,
+  isSuperAdminField,
+} from '@/lib/admin-roles'
 
 export const ParishMessages: CollectionConfig = {
   slug: 'parish-messages',
@@ -18,7 +21,7 @@ export const ParishMessages: CollectionConfig = {
     { name: 'subject', type: 'text', required: true },
     { name: 'message', type: 'textarea', required: true },
     { name: 'status', type: 'select', defaultValue: 'unread', options: [{ label: 'Unread', value: 'unread' }, { label: 'Read', value: 'read' }, { label: 'Replied', value: 'replied' }, { label: 'Archived', value: 'archived' }] },
-    { name: 'internalNotes', type: 'textarea', access: { read: isSuperAdmin, update: isSuperAdmin } },
+    {   name: 'internalNotes',   type: 'textarea',   access: {     read: isSuperAdminField,     update: isSuperAdminField,   }, },
   ],
   timestamps: true,
 }
