@@ -1,5 +1,8 @@
 import type { CollectionConfig } from 'payload'
-import { isSuperAdmin } from '@/lib/admin-roles'
+import {
+  isSuperAdmin,
+  isSuperAdminField,
+} from '@/lib/admin-roles'
 
 export const Admins: CollectionConfig = {
   slug: 'admins',
