@@ -4,17 +4,18 @@
   "version": "0.0.0",
   "type": "module",
  
+
 "scripts": {
   "dev": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next dev --port ${PORT:-3000} --hostname ${FIGMA_DEV_SERVER_HOST:-0.0.0.0}",
-  "build": "pnpm payload build",
+  "build": "npm run payload -- build",
   "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
   "format": "oxfmt",
-  "generate:importmap": "pnpm payload generate:importmap",
-  "generate:types": "pnpm payload generate:types",
+  "generate:importmap": "npm run payload -- generate:importmap",
+  "generate:types": "npm run payload -- generate:types",
   "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
-  "db:migrate:create": "pnpm payload migrate:create",
-  "db:migrate": "pnpm payload migrate",
-  "db:migrate:status": "pnpm payload migrate:status"
+  "db:migrate:create": "npm run payload -- migrate:create",
+  "db:migrate": "npm run payload -- migrate",
+  "db:migrate:status": "npm run payload -- migrate:status"
 },
 
   "dependencies": {
