@@ -1,5 +1,6 @@
+
 import path from 'path'
-import { buildFigmaConfig } from '@payloadcms/figma'
+import { buildConfig } from 'payload'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { en as adminLanguage } from '@payloadcms/translations/languages/en'
 import { fileURLToPath } from 'url'
@@ -20,7 +21,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-export default buildFigmaConfig({
+export default buildConfig({
   // Persistent production database. Set DATABASE_URL to a managed PostgreSQL connection string.
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
   admin: {
@@ -39,7 +40,7 @@ export default buildFigmaConfig({
   },
   i18n: {
     fallbackLanguage: 'en',
-    supportedLanguages: { 'en': adminLanguage },
+    supportedLanguages: { en: adminLanguage },
   },
   collections: [
     Admins,
@@ -64,5 +65,4 @@ export default buildFigmaConfig({
     defaultLocale: 'en',
   },
   plugins: [mcpPlugin({})],
-  figma: {},
 })
