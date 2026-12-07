@@ -10,10 +10,10 @@
     "format": "oxfmt",
     "generate:importmap": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:importmap",
     "generate:types": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:types",
-    "payload": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
-    "db:migrate:create": "payload migrate:create",
-    "db:migrate": "payload migrate",
-    "db:migrate:status": "payload migrate:status"
+    "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
+"db:migrate:create": "pnpm payload migrate:create",
+"db:migrate": "pnpm payload migrate",
+"db:migrate:status": "pnpm payload migrate:status"
   },
   "dependencies": {
     "@payloadcms/figma": "1.0.0-beta.4",
