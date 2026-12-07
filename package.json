@@ -3,18 +3,20 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next dev --port ${PORT:-3000} --hostname ${FIGMA_DEV_SERVER_HOST:-0.0.0.0}",
-    "build": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload build",
-    "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
-    "format": "oxfmt",
-    "generate:importmap": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:importmap",
-    "generate:types": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:types",
-    "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
-"db:migrate:create": "pnpm payload migrate:create",
-"db:migrate": "pnpm payload migrate",
-"db:migrate:status": "pnpm payload migrate:status"
-  },
+ 
+"scripts": {
+  "dev": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next dev --port ${PORT:-3000} --hostname ${FIGMA_DEV_SERVER_HOST:-0.0.0.0}",
+  "build": "pnpm payload build",
+  "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
+  "format": "oxfmt",
+  "generate:importmap": "pnpm payload generate:importmap",
+  "generate:types": "pnpm payload generate:types",
+  "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload",
+  "db:migrate:create": "pnpm payload migrate:create",
+  "db:migrate": "pnpm payload migrate",
+  "db:migrate:status": "pnpm payload migrate:status"
+},
+
   "dependencies": {
     "@payloadcms/figma": "1.0.0-beta.4",
     "@payloadcms/db-postgres": "4.0.0-beta.11",
