@@ -18,7 +18,7 @@ const makePublicPreviewURL = (() => {
 })()
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
+ cacheComponents: false,
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
