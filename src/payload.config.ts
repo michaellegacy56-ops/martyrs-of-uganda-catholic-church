@@ -24,6 +24,7 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET!,
 
+  
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL,
