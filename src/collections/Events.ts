@@ -1,3 +1,5 @@
+import type { CollectionConfig } from 'payload'
+import { revalidateEditorial, revalidateEditorialDelete } from '@/hooks/revalidateParish'
 import {
   canEditEvents,
   canEditGalleries,
@@ -5,7 +7,7 @@ import {
   canEditGalleriesField,
   isSuperAdmin,
 } from '@/lib/admin-roles'
-import { revalidateEditorial, revalidateEditorialDelete } from '@/hooks/revalidateParish'
+
 
 
 export const Events: CollectionConfig = {
