@@ -6,7 +6,7 @@ import {
   isSuperAdmin,
 } from '@/lib/admin-roles'
 import { revalidateEditorial, revalidateEditorialDelete } from '@/hooks/revalidateParish'
-import { canEditEvents, canEditGalleries, isSuperAdmin } from '@/lib/admin-roles'
+
 
 export const Events: CollectionConfig = {
   slug: 'events',
