@@ -1,6 +1,6 @@
+
 import type { CollectionConfig } from 'payload'
 import { revalidateEditorial, revalidateEditorialDelete } from '@/hooks/revalidateParish'
-import { canEditEvents, isSuperAdmin } from '@/lib/admin-roles'
 import { canEditEvents, isSuperAdmin } from '@/lib/admin-roles'
 
 export const CatholicCalendar: CollectionConfig = {
