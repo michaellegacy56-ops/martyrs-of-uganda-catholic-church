@@ -22,6 +22,8 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+    secret: process.env.PAYLOAD_SECRET!,
+  
   // Persistent production database. Set DATABASE_URL to a managed PostgreSQL connection string.
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
   admin: {
