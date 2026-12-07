@@ -1,0 +1,13 @@
+import type { Access } from 'payload'
+
+export type ParishAdminRole = 'super_admin' | 'event_editor' | 'gallery_editor'
+type ParishUser = { collection?: string; role?: ParishAdminRole } | null | undefined
+
+export function hasParishRole(user: unknown, roles: ParishAdminRole[]) {
+  const parishUser = user as ParishUser
+  return parishUser?.collection === 'admins' && !!parishUser.role && roles.includes(parishUser.role)
+}
+
+export const isSuperAdmin: Access = ({ req }) => hasParishRole(req.user, ['super_admin'])
+export const canEditEvents: Access = ({ req }) => hasParishRole(req.user, ['super_admin', 'event_editor'])
+export const canEditGalleries: Access = ({ req }) => hasParishRole(req.user, ['super_admin', 'event_editor', 'gallery_editor'])
