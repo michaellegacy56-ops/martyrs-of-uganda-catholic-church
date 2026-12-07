@@ -35,7 +35,7 @@ export const Admins: CollectionConfig = {
         condition: (data) => data?.role === 'super_admin',
         description: 'Assign one Super Admin account to the Parish Priest and the other to the Website Owner.',
       },
-      access: { update: isSuperAdmin },
+      access: { update: isSuperAdminField },
     },
   ],
   hooks: {
