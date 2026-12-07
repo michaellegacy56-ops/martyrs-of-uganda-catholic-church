@@ -9,7 +9,6 @@ import {
 } from '@/lib/admin-roles'
 
 
-
 export const Events: CollectionConfig = {
   slug: 'events',
   admin: {
