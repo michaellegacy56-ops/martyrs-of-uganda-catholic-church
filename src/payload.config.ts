@@ -1,7 +1,4 @@
-db: postgresAdapter({
-  pool: { connectionString: process.env.DATABASE_URL },
-  migrationDir: path.resolve(dirname, 'migrations'),
-}),
+
 import path from 'path'
 import { buildConfig } from 'payload'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
@@ -25,10 +22,14 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-    secret: process.env.PAYLOAD_SECRET!,
-  
-  // Persistent production database. Set DATABASE_URL to a managed PostgreSQL connection string.
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
+  secret: process.env.PAYLOAD_SECRET!,
+
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL,
+    },
+  }),
+
   admin: {
     user: Admins.slug,
     constrainWidth: true,
@@ -43,10 +44,12 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+
   i18n: {
     fallbackLanguage: 'en',
     supportedLanguages: { en: adminLanguage },
   },
+
   collections: [
     Admins,
     Media,
@@ -61,13 +64,16 @@ export default buildConfig({
     ParishNotifications,
     NotificationSubscribers,
   ],
+
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+
   localization: {
     locales: [{ code: 'en', label: 'English' }],
     fallback: true,
     defaultLocale: 'en',
   },
+
   plugins: [mcpPlugin({})],
 })
