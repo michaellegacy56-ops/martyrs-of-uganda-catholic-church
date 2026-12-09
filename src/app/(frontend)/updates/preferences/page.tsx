@@ -157,6 +157,7 @@ export default async function EmailPreferencesPage({ searchParams }: Props) {
               ))}
             </div>
 
+      
             <button
               type="submit"
               className="mt-8 w-full rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#721d2a] focus:outline-none focus:ring-2 focus:ring-[#8b2635] focus:ring-offset-2"
