@@ -12,14 +12,17 @@ export default async function HomePage() {
     <>
       <section className="relative min-h-[760px] p-3 sm:p-4">
         <div className="relative flex min-h-[calc(100vh-24px)] overflow-hidden rounded-[30px] sm:min-h-[760px] sm:rounded-[40px]">
-         <Image
-  src="/sanctuary-hero.png"
-  alt="Interior of Martyrs' of Uganda Catholic Church"
-  fill
-  priority
-  sizes="100vw"
-  className="object-cover"
-/>
+        <video
+  autoPlay
+  muted
+  loop
+  playsInline
+  poster="/sanctuary-hero.png"
+  className="absolute inset-0 h-full w-full object-cover"
+  aria-hidden="true"
+>
+  <source src="/parish-event-video.mp4" type="video/mp4" />
+</video>
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,12,8,.76)_0%,rgba(20,12,8,.36)_52%,rgba(20,12,8,.08)_100%)]" />
           <div className="relative z-10 flex w-full flex-col justify-end px-6 pb-12 pt-32 text-white sm:px-12 sm:pb-16 lg:px-[7vw] lg:pb-[9vh]">
             <div className="mb-auto flex items-center gap-3 text-xs uppercase tracking-[.25em] text-white/75"><span className="h-px w-10 bg-white/50" />{page?.eyebrow || 'Welcome home'}</div>
