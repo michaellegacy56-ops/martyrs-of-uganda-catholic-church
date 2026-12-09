@@ -24,7 +24,6 @@ export function hasParishRole(
   )
 }
 
-// Collection-level permissions
 export const isSuperAdmin: Access = ({ req }) =>
   hasParishRole(req.user, ['super_admin'])
 
@@ -32,13 +31,8 @@ export const canEditEvents: Access = ({ req }) =>
   hasParishRole(req.user, ['super_admin', 'event_editor'])
 
 export const canEditGalleries: Access = ({ req }) =>
-  hasParishRole(req.user, [
-    'super_admin',
-    'event_editor',
-    'gallery_editor',
-  ])
+  hasParishRole(req.user, ['super_admin', 'gallery_editor'])
 
-// Field-level permissions
 export const isSuperAdminField: FieldAccess = ({ req }) =>
   hasParishRole(req.user, ['super_admin'])
 
@@ -46,8 +40,4 @@ export const canEditEventsField: FieldAccess = ({ req }) =>
   hasParishRole(req.user, ['super_admin', 'event_editor'])
 
 export const canEditGalleriesField: FieldAccess = ({ req }) =>
-  hasParishRole(req.user, [
-    'super_admin',
-    'event_editor',
-    'gallery_editor',
-  ])
+  hasParishRole(req.user, ['super_admin', 'gallery_editor'])
