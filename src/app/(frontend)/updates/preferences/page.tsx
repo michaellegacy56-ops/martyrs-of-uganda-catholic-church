@@ -71,7 +71,7 @@ export default async function EmailPreferencesPage({ searchParams }: Props) {
           <input
             type="checkbox"
             name="eventReminders"
-            defaultChecked={subscriber.eventReminders}
+            defaultchecked={subscriber.eventReminders ?? true}
           />
           Event reminders
         </label>
@@ -80,7 +80,7 @@ export default async function EmailPreferencesPage({ searchParams }: Props) {
           <input
             type="checkbox"
             name="catholicCalendarReminders"
-            defaultChecked={subscriber.catholicCalendarReminders}
+            defaultChecked={subscriber.eventReminders ?? true}
           />
           Catholic calendar reminders
         </label>
@@ -89,7 +89,7 @@ export default async function EmailPreferencesPage({ searchParams }: Props) {
           <input
             type="checkbox"
             name="parishAnnouncements"
-            defaultChecked={subscriber.parishAnnouncements}
+            defaultChecked={subscriber.parishAnnouncements ?? true}
           />
           Parish announcements
         </label>
