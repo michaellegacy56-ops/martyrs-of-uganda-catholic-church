@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
-type Mode = 'signin' | 'signup'
+type Mode = 'signin' | 'signup' | 'recovery'
 
 export function MemberAuth({ signedInEmail }: { signedInEmail?: string }) {
   const [mode, setMode] = useState<Mode>('signin')
@@ -63,6 +63,24 @@ export function MemberAuth({ signedInEmail }: { signedInEmail?: string }) {
       } else {
         router.refresh()
       }
+    })
+  }
+
+  async function recoverPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    await run(async () => {
+      const supabase = createClient()
+
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=/account/reset-password`,
+      })
+
+      if (error) throw error
+
+      setMessage(
+        'If an account exists for this email address, a password reset link will be sent. Please check your inbox.'
+      )
     })
   }
 
@@ -124,66 +142,118 @@ export function MemberAuth({ signedInEmail }: { signedInEmail?: string }) {
       <p className="eyebrow">Parish member access</p>
 
       <h2 className="mt-3 font-serif text-3xl">
-        {mode === 'signup' ? 'Create your account.' : 'Welcome back.'}
+        {mode === 'signup'
+          ? 'Create your account.'
+          : mode === 'recovery'
+            ? 'Reset your password.'
+            : 'Welcome back.'}
       </h2>
 
       <p className="mt-3 text-sm leading-6 text-current/65">
-        Sign in or create your parish member account using your email
-        address and password. This is not the staff or administrator login.
+        {mode === 'recovery'
+          ? 'Enter the email address linked to your parish member account. We will send you a password reset link.'
+          : 'Sign in or create your parish member account using your email address and password. This is not the staff or administrator login.'}
       </p>
 
-      <form onSubmit={emailSubmit} className="mt-7 space-y-4">
-        <label className="block text-xs font-semibold">
-          Email address
-          <input
-            className={inputClass}
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-          />
-        </label>
+      {mode === 'recovery' ? (
+        <form onSubmit={recoverPassword} className="mt-7 space-y-4">
+          <label className="block text-xs font-semibold">
+            Email address
+            <input
+              className={inputClass}
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+            />
+          </label>
 
-        <label className="block text-xs font-semibold">
-          Password
-          <input
-            className={inputClass}
-            type="password"
-            autoComplete={
-              mode === 'signup' ? 'new-password' : 'current-password'
-            }
-            minLength={8}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 8 characters"
-          />
-        </label>
+          <button className={buttonClass} disabled={busy}>
+            {busy ? 'Sending…' : 'Send password reset link'}
+          </button>
 
-        <button className={buttonClass} disabled={busy}>
-          {busy
-            ? 'Please wait…'
-            : mode === 'signup'
-              ? 'Create account'
-              : 'Sign in with email'}
-        </button>
+          <button
+            type="button"
+            className="w-full py-2 text-xs font-semibold text-[#8b2635]"
+            onClick={() => {
+              setMode('signin')
+              setError('')
+              setMessage('')
+            }}
+          >
+            Back to sign in
+          </button>
+        </form>
+      ) : (
+        <form onSubmit={emailSubmit} className="mt-7 space-y-4">
+          <label className="block text-xs font-semibold">
+            Email address
+            <input
+              className={inputClass}
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+            />
+          </label>
 
-        <button
-          type="button"
-          className="w-full py-2 text-xs font-semibold text-[#8b2635]"
-          onClick={() => {
-            setMode(mode === 'signup' ? 'signin' : 'signup')
-            setError('')
-            setMessage('')
-          }}
-        >
-          {mode === 'signup'
-            ? 'Already have an account? Sign in'
-            : 'New to the parish website? Create an account'}
-        </button>
-      </form>
+          <label className="block text-xs font-semibold">
+            Password
+            <input
+              className={inputClass}
+              type="password"
+              autoComplete={
+                mode === 'signup' ? 'new-password' : 'current-password'
+              }
+              minLength={8}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="At least 8 characters"
+            />
+          </label>
+
+          {mode === 'signin' && (
+            <button
+              type="button"
+              className="w-full text-right text-xs font-semibold text-[#8b2635]"
+              onClick={() => {
+                setMode('recovery')
+                setError('')
+                setMessage('')
+              }}
+            >
+              Forgot password?
+            </button>
+          )}
+
+          <button className={buttonClass} disabled={busy}>
+            {busy
+              ? 'Please wait…'
+              : mode === 'signup'
+                ? 'Create account'
+                : 'Sign in with email'}
+          </button>
+
+          <button
+            type="button"
+            className="w-full py-2 text-xs font-semibold text-[#8b2635]"
+            onClick={() => {
+              setMode(mode === 'signup' ? 'signin' : 'signup')
+              setError('')
+              setMessage('')
+            }}
+          >
+            {mode === 'signup'
+              ? 'Already have an account? Sign in'
+              : 'New to the parish website? Create an account'}
+          </button>
+        </form>
+      )}
 
       {message && (
         <p
