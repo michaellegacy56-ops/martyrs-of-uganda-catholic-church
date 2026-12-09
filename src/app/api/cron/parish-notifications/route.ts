@@ -114,12 +114,17 @@ export async function GET(request: NextRequest) {
       const recipients = subscriberResult.docs.filter((subscriber) => Boolean(subscriber.email))
       if (!recipients.length) continue
 
-      let noticeEmailsSent = 0
-      for (const subscriber of recipients) {
+  let noticeEmailsSent = 0
+
+for (const subscriber of recipients) {
   const recipient = subscriber.email
   const token = createUnsubscribeToken(String(subscriber.id), recipient)
+
   const unsubscribeUrl =
     `${process.env.NEXT_PUBLIC_SERVER_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`
+
+  const preferencesUrl =
+    `${process.env.NEXT_PUBLIC_SERVER_URL}/updates/preferences?token=${encodeURIComponent(token)}`
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -131,12 +136,19 @@ export async function GET(request: NextRequest) {
       from,
       to: [recipient],
       subject: notice.title,
-      text: `${notice.title}\n\n${notice.body}\n\nMartyrs' of Uganda Catholic Church, Mamprobi, Accra.\n\nUnsubscribe: ${unsubscribeUrl}`,
-      html: `<h2>${escapeHtml(notice.title)}</h2><p>${escapeHtml(notice.body).replace(/\n/g, '<br>')}</p><p>Martyrs' of Uganda Catholic Church, Mamprobi, Accra.</p><p><a href="${escapeHtml(unsubscribeUrl)}">Unsubscribe from parish emails</a></p>`,
+      text: `${notice.title}\n\n${notice.body}\n\nMartyrs' of Uganda Catholic Church, Mamprobi, Accra.\n\nManage email preferences: ${preferencesUrl}\nUnsubscribe: ${unsubscribeUrl}`,
+      html: `<h2>${escapeHtml(notice.title)}</h2>
+        <p>${escapeHtml(notice.body).replace(/\n/g, '<br>')}</p>
+        <p>Martyrs' of Uganda Catholic Church, Mamprobi, Accra.</p>
+        <p><a href="${escapeHtml(preferencesUrl)}">Manage email preferences</a></p>
+        <p><a href="${escapeHtml(unsubscribeUrl)}">Unsubscribe from parish emails</a></p>`,
     }),
   })
 
-  if (!response.ok) throw new Error(`Email provider returned ${response.status}`)
+  if (!response.ok) {
+    throw new Error(`Email provider returned ${response.status}`)
+  }
+
   noticeEmailsSent += 1
 }
       
