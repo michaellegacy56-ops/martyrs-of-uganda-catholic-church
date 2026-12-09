@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
+import { createUnsubscribeToken } from '@/lib/unsubscribe'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -110,25 +111,35 @@ export async function GET(request: NextRequest) {
         limit: 100,
       })
 
-      const recipients = subscriberResult.docs.map((subscriber) => subscriber.email).filter(Boolean)
+      const recipients = subscriberResult.docs.filter((subscriber) => Boolean(subscriber.email))
       if (!recipients.length) continue
 
       let noticeEmailsSent = 0
-      for (const recipient of recipients) {
-        const response = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            from,
-            to: [recipient],
-            subject: notice.title,
-            text: `${notice.title}\n\n${notice.body}\n\nMartyrs' of Uganda Catholic Church, Mamprobi, Accra.`,
-            html: `<h2>${escapeHtml(notice.title)}</h2><p>${escapeHtml(notice.body).replace(/\n/g, '<br>')}</p><p>Martyrs' of Uganda Catholic Church, Mamprobi, Accra.</p>`,
-          }),
-        })
-        if (!response.ok) throw new Error(`Email provider returned ${response.status}`)
-        noticeEmailsSent += 1
-      }
+      for (const subscriber of recipients) {
+  const recipient = subscriber.email
+  const token = createUnsubscribeToken(String(subscriber.id), recipient)
+  const unsubscribeUrl =
+    `${process.env.NEXT_PUBLIC_SERVER_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${resendKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [recipient],
+      subject: notice.title,
+      text: `${notice.title}\n\n${notice.body}\n\nMartyrs' of Uganda Catholic Church, Mamprobi, Accra.\n\nUnsubscribe: ${unsubscribeUrl}`,
+      html: `<h2>${escapeHtml(notice.title)}</h2><p>${escapeHtml(notice.body).replace(/\n/g, '<br>')}</p><p>Martyrs' of Uganda Catholic Church, Mamprobi, Accra.</p><p><a href="${escapeHtml(unsubscribeUrl)}">Unsubscribe from parish emails</a></p>`,
+    }),
+  })
+
+  if (!response.ok) throw new Error(`Email provider returned ${response.status}`)
+  noticeEmailsSent += 1
+}
+      
       await payload.update({
         collection: 'parish-notifications', id: notice.id, overrideAccess: true,
         data: { emailSentAt: new Date().toISOString() },
