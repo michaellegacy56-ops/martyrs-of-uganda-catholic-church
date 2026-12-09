@@ -43,15 +43,15 @@ export function MemberAuth({ signedInEmail }: { signedInEmail?: string }) {
       const result =
         mode === 'signup'
           ? await supabase.auth.signUp({
-              email,
+             email: email.trim(),
               password,
               options: {
                 emailRedirectTo: `${window.location.origin}/auth/callback?next=/account`,
               },
             })
           : await supabase.auth.signInWithPassword({
-              email,
-              password,
+             email: email.trim(),
+password,
             })
 
       if (result.error) throw result.error
