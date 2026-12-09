@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/parish-notifications",
+      "schedule": "0 * * * *"
+    }
+  ]
+}
