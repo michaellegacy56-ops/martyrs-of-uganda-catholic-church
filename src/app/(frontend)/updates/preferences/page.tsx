@@ -71,7 +71,7 @@ export default async function EmailPreferencesPage({ searchParams }: Props) {
           <input
             type="checkbox"
             name="eventReminders"
-            defaultchecked={subscriber.eventReminders ?? true}
+            defaultChecked={subscriber.eventReminders ?? true}
           />
           Event reminders
         </label>
