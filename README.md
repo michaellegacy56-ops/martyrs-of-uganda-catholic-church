@@ -58,19 +58,10 @@ Do not commit `.env` or database credentials. Use a managed PostgreSQL database 
 
 ### Communication, inbox and reminders
 
-- **Parish Messages** is the persistent website contact inbox. Visitors can submit messages; authenticated parish administrators can review, mark read/replied/archived, and add internal notes. Only a Super Admin can delete records.
-- **Parish Notifications** stores announcements and notification drafts, including links to a parish event or Catholic calendar observance, audience, publication time, intended channels and optional send time.
-- **Notification Subscribers** stores opt-in email/contact details and reminder preferences for parish events, Catholic calendar observances and announcements. The public `/updates` page now includes a server-side subscription form and stores consent/preferences in PostgreSQL. Subscriber records are visible only to Super Admins. A duplicate email is not silently re-subscribed; a verified unsubscribe/preferences-management flow is still required before launch.
-- Events and Catholic calendar observances include reminder preference fields. Parish staff should maintain both calendars, and verify liturgical dates against the official calendar for the relevant diocese/country and liturgical year.
-
-**Scheduled email delivery:** A secured server endpoint at `/api/cron/parish-notifications` processes notifications whose status is Scheduled and whose `sendAt` time has arrived. It publishes them to the public Updates page and, when the Email channel is selected, sends to opted-in subscribers whose preferences match the notice category using Resend. Configure `CRON_SECRET`, `RESEND_API_KEY`, and `PARISH_FROM_EMAIL`, verify the sending domain with Resend, and schedule a hosting cron to call the endpoint with `Authorization: Bearer $CRON_SECRET`. The endpoint does not send browser push notifications. The cron endpoint also creates one-time reminders from published events and Catholic calendar entries using each entry’s configured lead time; a unique automation key prevents duplicate reminders. A verified unsubscribe/preferences-management flow, rate limiting or CAPTCHA, and browser push delivery still need to be completed before public launch. Browser notification permission must be requested by an explicit visitor action, never on page load.
-
-### Media storage for production
-
-The current upload collection is configured for Payload uploads. For a serverless deployment, configure persistent object storage (S3-compatible storage or the hosting provider's blob service) for photos and videos. Do not rely on the deployment's local filesystem for permanent gallery uploads.
-
 ## Public parish member accounts
 
-The public `/account` page includes three member authentication methods: Google sign-in, email/password, and phone-number sign-in using a one-time SMS verification code. Configure these methods using **MEMBER-AUTH-SETUP.md**. The member authentication provider is Supabase Auth; the existing Payload CMS administrator authentication remains separate. A public member account does not create an administrator account or grant access to `/admin`.
+The public `/account` page supports member registration and sign-in using **email and password only**. Supabase Auth manages public member authentication, including email confirmation during registration and password recovery by email. Configure these features using **MEMBER-AUTH-SETUP.md**.
 
-The Google and SMS methods require provider credentials and dashboard configuration before they can send real sign-in requests. Phone OTP also requires an SMS provider, successful delivery testing to Ghanaian networks, and production rate-limit/CAPTCHA settings. Do not announce member sign-in as live until all three methods have been tested on the deployed domain.
+The existing Payload CMS administrator authentication remains separate. A public member account does not create an administrator account or grant access to `/admin`.
+
+Before launch, test registration, email confirmation, sign-in, password recovery and sign-out on the deployed domain.
