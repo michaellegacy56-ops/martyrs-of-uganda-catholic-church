@@ -31,7 +31,7 @@ storage: [
     collections: {
       media: true,
     },
-    token: process.env.CHURCH_PUBLIC_BLOB_READ_WRITE_TOKEN,
+   token: process.env.CHURCH_PUBLIC_READ_WRITE_TOKEN,
     clientUploads: true,
   }),
 ],
