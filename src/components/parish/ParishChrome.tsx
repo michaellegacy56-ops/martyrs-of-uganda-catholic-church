@@ -5,17 +5,20 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Arrow, Cross, Moon, Sun } from './Icons'
 
+
 const navItems = [
   ['About', '/about'],
   ['Mass', '/liturgies'],
   ['Ministries', '/ministries'],
   ['Sacraments', '/sacraments'],
+  ['Gallery', '/gallery'],
   ['Parish Life', '/events'],
   ['Prayer', '/prayer'],
   ['Calendar', '/calendar'],
   ['Updates', '/updates'],
   ['Member sign in', '/account'],
 ]
+
 
 export function ParishChrome({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false)
