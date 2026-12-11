@@ -10,28 +10,62 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative min-h-[760px] p-3 sm:p-4">
-        <div className="relative flex min-h-[calc(100vh-24px)] overflow-hidden rounded-[30px] sm:min-h-[760px] sm:rounded-[40px]">
-        <video
-  autoPlay
-  muted
-  loop
-  playsInline
-  poster="/sanctuary-hero.png"
-  className="absolute inset-0 h-full w-full object-cover"
-  aria-hidden="true"
->
-  <source src="/parish-event-video.mp4" type="video/mp4" />
-</video>
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,12,8,.76)_0%,rgba(20,12,8,.36)_52%,rgba(20,12,8,.08)_100%)]" />
-          <div className="relative z-10 flex w-full flex-col justify-end px-6 pb-12 pt-32 text-white sm:px-12 sm:pb-16 lg:px-[7vw] lg:pb-[9vh]">
-            <div className="mb-auto flex items-center gap-3 text-xs uppercase tracking-[.25em] text-white/75"><span className="h-px w-10 bg-white/50" />{page?.eyebrow || 'Welcome home'}</div>
-            <p className="mb-5 font-serif italic text-white/80 sm:text-lg">{page?.introduction || 'A Catholic community in Mamprobi, Accra, gathered in faith, prayer and service'}</p>
-            <h1 className="max-w-4xl font-serif text-[clamp(3.4rem,8.2vw,8.5rem)] leading-[.84] tracking-[-.055em]">{page?.title || 'Faith. Hope.'}<br /><span className="text-[#e9bd93]">{page?.accent || 'Community.'}</span></h1>
-            <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center"><Link href="/liturgies" className="group flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#231f1b] transition hover:bg-[#f0d8bf]">Join us this Sunday <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link><span className="text-sm leading-relaxed text-white/70">Sunday Mass: 7:00 am and 9:30 am.<br />Mamprobi, Accra · Everyone is welcome.</span></div>
-          </div>
+     
+<section className="relative min-h-[620px] p-2 sm:p-3">
+  <div className="relative flex min-h-[620px] overflow-hidden rounded-[22px] sm:min-h-[690px] sm:rounded-[30px] lg:min-h-[740px]">
+
+    <Image
+      src="/Uganda-Martyrs.jpg"
+      alt="The Uganda Martyrs"
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover object-center"
+    />
+
+    <div className="absolute inset-0 bg-gradient-to-r from-[#160f0c]/75 via-[#160f0c]/40 to-[#160f0c]/10" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+
+    <div className="relative z-10 flex w-full flex-col justify-end px-6 pb-12 pt-28 text-white sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+
+      <div className="mb-auto flex items-center gap-3 text-[10px] uppercase tracking-[.22em] text-white/80 sm:text-xs">
+        <span className="h-px w-8 bg-white/60" />
+        {page?.eyebrow || 'Welcome home'}
+      </div>
+
+      <div className="max-w-3xl">
+        <p className="mb-5 max-w-xl font-serif text-sm italic leading-7 text-white/90 sm:text-base">
+          {page?.introduction || 'A Catholic community in Mamprobi, Accra, gathered in faith, prayer and service.'}
+        </p>
+
+        <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,6vw,5.7rem)] leading-[.94] tracking-[-.045em]">
+          {page?.title || 'Faith. Hope.'}
+          <br />
+          <span className="text-[#e9bd93]">
+            {page?.accent || 'Community.'}
+          </span>
+        </h1>
+
+        <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+          <Link
+            href="/liturgies"
+            className="group flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-semibold text-[#231f1b] transition hover:bg-[#f0d8bf] sm:text-sm"
+          >
+            Join us this Sunday
+            <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <span className="text-xs leading-6 text-white/85 sm:text-sm">
+            Sunday Mass: 7:00 am and 9:30 am.
+            <br />
+            Mamprobi, Accra · Everyone is welcome.
+          </span>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       <section className="section-shell grid gap-12 py-24 sm:py-32 lg:grid-cols-[.7fr_1.5fr] lg:gap-20">
         <p className="eyebrow">Our parish</p>
