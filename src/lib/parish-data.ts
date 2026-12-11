@@ -1,7 +1,7 @@
 
 import 'server-only'
 import { findBySlug, getPayloadClient } from '@/lib/payload'
-import type { Event, ParishPage } from '@/payload-types'
+import type { Event, Media, ParishPage } from '@/payload-types'
 
 export async function getParishPage(slug: string): Promise<ParishPage | null> {
   return findBySlug('parish-pages', slug, { depth: 2 })
@@ -45,4 +45,17 @@ export async function getCalendarEntries() {
     sort: 'date',
   })
   return result.docs
+}
+
+export async function getGalleryImages(): Promise<Media[]> {
+  const payload = await getPayloadClient()
+  const result = await payload.find({
+    collection: 'media',
+    overrideAccess: false,
+    depth: 1,
+    limit: 100,
+    sort: '-createdAt',
+  })
+
+  return result.docs.filter((item) => item.mimeType?.startsWith('image/'))
 }
