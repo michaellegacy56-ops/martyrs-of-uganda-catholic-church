@@ -369,7 +369,6 @@ export default async function HomePage() {
 </section>
 
       {/* PARISH EVENTS */}
-     src/app/(frontend)/page.tsx
 
       {/* FINAL WELCOME SECTION */}
       <section className="section-shell pb-24 sm:pb-32">
