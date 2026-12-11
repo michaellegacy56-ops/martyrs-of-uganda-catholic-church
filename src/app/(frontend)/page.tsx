@@ -11,56 +11,66 @@ export default async function HomePage() {
   return (
     <>
      
-<section className="relative min-h-[620px] p-2 sm:p-3">
-  <div className="relative flex min-h-[620px] overflow-hidden rounded-[22px] sm:min-h-[690px] sm:rounded-[30px] lg:min-h-[740px]">
 
-    <Image
-      src="/Uganda-Martyrs.jpg"
-      alt="The Uganda Martyrs"
-      fill
-      priority
-      sizes="100vw"
-      className="object-cover object-center"
-    />
+<section className="section-shell py-20 sm:py-28 lg:py-36">
+  <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p className="eyebrow">A home of faith · Mamprobi, Accra</p>
 
-    <div className="absolute inset-0 bg-gradient-to-r from-[#160f0c]/75 via-[#160f0c]/40 to-[#160f0c]/10" />
-    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+      <h2 className="mt-6 max-w-xl font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[1.02] tracking-[-.04em]">
+        More than a church.
+        <span className="block italic text-[#8b2635]">A family in Christ.</span>
+      </h2>
 
-    <div className="relative z-10 flex w-full flex-col justify-end px-6 pb-12 pt-28 text-white sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+      <p className="mt-7 max-w-xl text-base leading-8 text-current/65">
+        {page?.body ||
+          'We are a Catholic parish community rooted in faith, united in prayer and committed to serving God and one another. Whether you are new to the Church or have been part of our parish for years, you have a place here.'}
+      </p>
 
-      <div className="mb-auto flex items-center gap-3 text-[10px] uppercase tracking-[.22em] text-white/80 sm:text-xs">
-        <span className="h-px w-8 bg-white/60" />
-        {page?.eyebrow || 'Welcome home'}
+      <div className="mt-9 flex flex-wrap items-center gap-5">
+        <Link
+          href="/about"
+          className="group inline-flex items-center gap-3 rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#6f1d2a]"
+        >
+          Discover our parish
+          <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+
+        <span className="text-xs uppercase tracking-[.16em] text-current/45">
+          Faith · Fellowship · Service
+        </span>
       </div>
+    </div>
 
-      <div className="max-w-3xl">
-        <p className="mb-5 max-w-xl font-serif text-sm italic leading-7 text-white/90 sm:text-base">
-          {page?.introduction || 'A Catholic community in Mamprobi, Accra, gathered in faith, prayer and service.'}
-        </p>
+    <div className="relative mx-auto w-full max-w-xl">
+      <div className="absolute -right-3 -top-3 h-full w-full rounded-[2rem] border border-[#8b2635]/25 sm:-right-5 sm:-top-5" />
 
-        <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,6vw,5.7rem)] leading-[.94] tracking-[-.045em]">
-          {page?.title || 'Faith. Hope.'}
-          <br />
-          <span className="text-[#e9bd93]">
-            {page?.accent || 'Community.'}
+      <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#eee5d9] p-8 text-[#282019] sm:min-h-[470px] sm:p-12">
+        <div className="flex items-center justify-between">
+          <span className="text-xs uppercase tracking-[.22em] text-[#8b2635]">
+            Our parish mission
           </span>
-        </h1>
-
-        <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-          <Link
-            href="/liturgies"
-            className="group flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-semibold text-[#231f1b] transition hover:bg-[#f0d8bf] sm:text-sm"
-          >
-            Join us this Sunday
-            <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-
-          <span className="text-xs leading-6 text-white/85 sm:text-sm">
-            Sunday Mass: 7:00 am and 9:30 am.
-            <br />
-            Mamprobi, Accra · Everyone is welcome.
-          </span>
+          <span className="text-3xl text-[#8b2635]">✝</span>
         </div>
+
+        <div>
+          <p className="font-serif text-4xl leading-tight sm:text-5xl">
+            Growing in faith.
+            <br />
+            <span className="italic text-[#8b2635]">Living in love.</span>
+          </p>
+
+          <div className="mt-8 h-px w-16 bg-[#8b2635]/40" />
+
+          <p className="mt-5 max-w-sm text-sm leading-7 text-[#282019]/65">
+            Called to worship, welcome, encourage and serve our neighbours
+            through the love of Jesus Christ.
+          </p>
+        </div>
+
+        <p className="text-[10px] uppercase tracking-[.2em] text-[#282019]/45">
+          Martyrs' of Uganda Catholic Church
+        </p>
       </div>
     </div>
   </div>
