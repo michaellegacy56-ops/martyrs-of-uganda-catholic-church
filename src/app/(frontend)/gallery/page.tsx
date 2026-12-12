@@ -7,7 +7,6 @@ export default async function GalleryPage() {
 
   return (
     <main className="min-h-screen bg-[var(--parish-bg)] text-[var(--parish-text)]">
-
       <section className="relative overflow-hidden px-6 py-24 md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[var(--parish-gold)]">
@@ -23,8 +22,8 @@ export default async function GalleryPage() {
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-[var(--parish-muted)] md:text-lg">
             Explore the life of Martyrs of Uganda Catholic Church through
-            photographs and videos of worship, celebrations, fellowship
-            and service. Every memory tells a story of faith and togetherness.
+            photographs and videos of worship, celebrations, fellowship and
+            service. Every memory tells a story of faith and togetherness.
           </p>
 
           <div className="mt-9 flex items-center gap-4">
@@ -48,8 +47,8 @@ export default async function GalleryPage() {
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--parish-muted)]">
-          May these memories remind us of the joy of worshipping,
-          serving and growing together.
+          May these memories remind us of the joy of worshipping, serving and
+          growing together.
         </p>
       </section>
     </main>
