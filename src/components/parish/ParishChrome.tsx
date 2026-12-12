@@ -14,6 +14,7 @@ const primaryNav = [
   ['Gallery', '/gallery'],
   ['Events', '/events'],
   ['Calendar', '/calendar'],
+  ['Give', '/donate'],
 ]
 
 const secondaryNav = [
@@ -87,12 +88,12 @@ export function ParishChrome({ children }: { children: ReactNode }) {
 
           {/* Header actions */}
           <div className="flex shrink-0 items-center gap-1.5">
-            {/* Theme toggle */}
             <button
               type="button"
               onClick={() => setDark(!dark)}
               className="icon-button"
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={dark}
             >
               {dark ? (
                 <Sun className="h-[18px] w-[18px]" />
@@ -101,7 +102,6 @@ export function ParishChrome({ children }: { children: ReactNode }) {
               )}
             </button>
 
-            {/* Plan a visit */}
             <Link
               href="/contact"
               className="hidden rounded-full bg-[#8b2635] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#721d2a] sm:block"
@@ -109,7 +109,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
               Plan a visit
             </Link>
 
-            {/* Navigation menu button - ALL DEVICES */}
+            {/* Menu button */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -134,10 +134,11 @@ export function ParishChrome({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Full navigation menu - ALL DEVICES */}
+        {/* Full navigation menu */}
         {menuOpen && (
-          <div
+          <nav
             id="site-navigation"
+            aria-label="Main navigation"
             className="mx-auto mt-2 max-h-[85vh] w-[calc(100%-24px)] max-w-[1440px] overflow-y-auto rounded-[26px] border border-current/5 bg-[#f8f5ee] p-4 opacity-100 shadow-xl dark:bg-[#1c1b18]"
           >
             {allNav.map(([label, href]) => (
@@ -162,7 +163,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             >
               Plan a visit
             </Link>
-          </div>
+          </nav>
         )}
       </header>
 
@@ -205,6 +206,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                   ['Catholic calendar', '/calendar'],
                   ['Prayer library', '/prayer'],
                   ['Parish updates', '/updates'],
+                  ['Give to the parish', '/donate'],
                   ['Member sign in', '/account'],
                 ].map(([label, href]) => (
                   <Link
@@ -261,6 +263,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             <div className="flex flex-wrap gap-5">
               <Link href="/prayer">Prayer</Link>
               <Link href="/updates">Updates</Link>
+              <Link href="/donate">Give</Link>
               <Link href="/account">Member sign in</Link>
               <Link href="/contact">Contact</Link>
             </div>
