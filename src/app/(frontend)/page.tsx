@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Arrow } from '@/components/parish/Icons'
 import { getEvents, getLiturgies, getParishPage } from '@/lib/parish-data'
 import { MediaImage } from '@/components/parish/MediaImage'
+import { TodayCatholicDay } from '@/components/parish/TodayCatholicDay'
 
 export default async function HomePage() {
   const [page, events, liturgies] = await Promise.all([
@@ -69,10 +70,12 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+          </section>
+
+      {/* TODAY'S CATHOLIC DAY */}
+      <TodayCatholicDay />
 
       {/* OUR PARISH */}
-      
 <section className="section-shell py-20 sm:py-28 lg:py-36">
   <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
     <div>
