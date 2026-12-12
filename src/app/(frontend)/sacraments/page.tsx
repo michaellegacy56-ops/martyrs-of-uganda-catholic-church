@@ -28,22 +28,22 @@ const sacraments = [
     name: 'Reconciliation',
     category: 'Sacraments of Healing',
     description:
-      'Celebrating God's mercy and receiving forgiveness through the sacrament of Penance. We are reconciled with God and the Church.',
-    detail: 'Returning to God's mercy.',
+      "Celebrating God's mercy and receiving forgiveness through the sacrament of Penance. We are reconciled with God and the Church.",
+    detail: "Returning to God's mercy.",
   },
   {
     name: 'Anointing of the Sick',
     category: 'Sacraments of Healing',
-  description:
-  "Celebrating God's mercy and receiving forgiveness through the sacrament of Penance.",
+    description:
+      'Receiving the grace of Christ during serious illness or old age, bringing spiritual strength, comfort, peace and courage.',
     detail: 'Finding strength, comfort and hope.',
   },
   {
     name: 'Holy Orders',
     category: 'Sacraments at the Service of Communion',
     description:
-      'The sacrament through which the Church's ordained ministry is conferred, serving the people of God through the ministry of bishops, priests and deacons.',
-    detail: 'Called to serve God's people.',
+      "The sacrament through which the Church's ordained ministry is conferred, serving the people of God through bishops, priests and deacons.",
+    detail: "Called to serve God's people.",
   },
   {
     name: 'Matrimony',
