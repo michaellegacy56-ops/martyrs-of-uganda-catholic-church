@@ -1,11 +1,13 @@
 
 import { PageHero } from '@/components/parish/PageHero'
 import { CalendarExperience } from '@/components/parish/CalendarExperience'
+import { Reveal } from '@/components/parish/Reveal'
 import { getCalendarEntries, getParishPage } from '@/lib/parish-data'
 import { getLiturgicalCalendar } from '@/lib/liturgical-calendar'
 
 export default async function CalendarPage() {
   const currentYear = new Date().getUTCFullYear()
+
   const availableYears = [
     currentYear - 1,
     currentYear,
@@ -31,29 +33,35 @@ export default async function CalendarPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={page?.eyebrow || 'The liturgical year'}
-        title={page?.title || 'Sacred time.'}
-        accent={page?.accent || 'Daily grace.'}
-        intro={
-          page?.introduction ||
-          'Walk with the universal Church through seasons, solemnities, and saints.'
-        }
-      />
+      <Reveal>
+        <PageHero
+          eyebrow={page?.eyebrow || 'The liturgical year'}
+          title={page?.title || 'Sacred time.'}
+          accent={page?.accent || 'Daily grace.'}
+          intro={
+            page?.introduction ||
+            'Walk with the universal Church through seasons, solemnities, and saints.'
+          }
+        />
+      </Reveal>
 
       {page?.body && (
-        <section className="section-shell pt-8">
-          <p className="max-w-3xl text-sm leading-7 text-current/60">
-            {page.body}
-          </p>
-        </section>
+        <Reveal delay={150}>
+          <section className="section-shell pt-8">
+            <p className="max-w-3xl text-sm leading-7 text-current/60">
+              {page.body}
+            </p>
+          </section>
+        </Reveal>
       )}
 
-      <CalendarExperience
-        liturgicalDays={liturgicalDays}
-        parishEntries={entries}
-        availableYears={availableYears}
-      />
+      <Reveal delay={200}>
+        <CalendarExperience
+          liturgicalDays={liturgicalDays}
+          parishEntries={entries}
+          availableYears={availableYears}
+        />
+      </Reveal>
     </>
   )
 }
