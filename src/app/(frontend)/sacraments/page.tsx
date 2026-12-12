@@ -34,8 +34,8 @@ const sacraments = [
   {
     name: 'Anointing of the Sick',
     category: 'Sacraments of Healing',
-    description:
-      'The Church's prayer and sacramental care for those who are seriously ill or weakened by age, bringing spiritual strength and comfort.',
+  description:
+  "Celebrating God's mercy and receiving forgiveness through the sacrament of Penance.",
     detail: 'Finding strength, comfort and hope.',
   },
   {
