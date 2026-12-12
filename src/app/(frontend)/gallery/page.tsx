@@ -1,56 +1,72 @@
 
 import { getGalleryImages } from '@/lib/parish-data'
 import { GalleryExperience } from '@/components/parish/GalleryExperience'
+import { Reveal } from '@/components/parish/Reveal'
 
 export default async function GalleryPage() {
   const images = await getGalleryImages()
 
   return (
     <main className="min-h-screen bg-[var(--parish-bg)] text-[var(--parish-text)]">
+      {/* Gallery introduction */}
       <section className="relative overflow-hidden px-6 py-24 md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[var(--parish-gold)]">
-            Life in our parish
-          </p>
+          <Reveal>
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[var(--parish-gold)]">
+              Life in our parish
+            </p>
+          </Reveal>
 
-          <h1 className="max-w-4xl font-serif text-5xl leading-tight md:text-7xl">
-            Moments of faith.
-            <span className="block italic text-[var(--parish-burgundy)]">
-              Memories of community.
-            </span>
-          </h1>
+          <Reveal delay={120}>
+            <h1 className="max-w-4xl font-serif text-5xl leading-tight md:text-7xl">
+              Moments of faith.
+              <span className="block italic text-[var(--parish-burgundy)]">
+                Memories of community.
+              </span>
+            </h1>
+          </Reveal>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[var(--parish-muted)] md:text-lg">
-            Explore the life of Martyrs of Uganda Catholic Church through
-            photographs and videos of worship, celebrations, fellowship and
-            service. Every memory tells a story of faith and togetherness.
-          </p>
+          <Reveal delay={240}>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-[var(--parish-muted)] md:text-lg">
+              Explore the life of Martyrs of Uganda Catholic Church through
+              photographs and videos of worship, celebrations, fellowship and
+              service. Every memory tells a story of faith and togetherness.
+            </p>
+          </Reveal>
 
-          <div className="mt-9 flex items-center gap-4">
-            <span className="h-px w-12 bg-[var(--parish-gold)]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.2em]">
-              Our parish, our memories
-            </span>
-          </div>
+          <Reveal delay={360}>
+            <div className="mt-9 flex items-center gap-4">
+              <span className="h-px w-12 bg-[var(--parish-gold)]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+                Our parish, our memories
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <GalleryExperience media={images} />
+      {/* Gallery experience */}
+      <Reveal>
+        <GalleryExperience media={images} />
+      </Reveal>
 
-      <section className="border-t border-[var(--parish-border)] px-6 py-20 text-center md:px-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[var(--parish-gold)]">
-          One parish, one family
-        </p>
+      {/* Closing message */}
+      <Reveal>
+        <section className="border-t border-[var(--parish-border)] px-6 py-20 text-center md:px-12">
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[var(--parish-gold)]">
+            One parish, one family
+          </p>
 
-        <h2 className="mx-auto mt-5 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
-          Together in faith, united in love.
-        </h2>
+          <h2 className="mx-auto mt-5 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
+            Together in faith, united in love.
+          </h2>
 
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--parish-muted)]">
-          May these memories remind us of the joy of worshipping, serving and
-          growing together.
-        </p>
-      </section>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--parish-muted)]">
+            May these memories remind us of the joy of worshipping, serving and
+            growing together.
+          </p>
+        </section>
+      </Reveal>
     </main>
   )
 }
