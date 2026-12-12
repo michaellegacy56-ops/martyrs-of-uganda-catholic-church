@@ -106,7 +106,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
 
           {/* Desktop navigation */}
           <nav
-            className="hidden items-center gap-3 xl:flex"
+            className="hidden items-center gap-4 xl:flex"
             aria-label="Main navigation"
           >
             {primaryNav.map(([label, href]) => (
@@ -114,7 +114,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                 key={href}
                 href={href}
                 aria-current={isActive(href) ? 'page' : undefined}
-                className={`nav-link whitespace-nowrap text-[12px] font-medium ${
+                className={`nav-link whitespace-nowrap text-sm font-medium ${
                   isActive(href) ? 'active' : ''
                 }`}
               >
@@ -123,7 +123,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             ))}
 
             <details className="group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-1.5 px-2 py-2 text-xs font-medium text-current/70 transition hover:text-current [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 px-2 py-2 text-sm font-medium text-current/70 transition hover:text-current [&::-webkit-details-marker]:hidden">
                 More
                 <span className="text-[10px] transition group-open:rotate-180">
                   ↓
