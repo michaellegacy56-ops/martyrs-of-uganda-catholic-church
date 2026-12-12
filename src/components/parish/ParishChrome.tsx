@@ -58,10 +58,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
     const onScroll = () => {
       const currentY = window.scrollY
 
-      setNavVisible(
-        currentY < 80 || currentY < lastY || menuOpen,
-      )
-
+      setNavVisible(currentY < 80 || currentY < lastY || menuOpen)
       lastY = currentY
     }
 
@@ -154,11 +151,10 @@ export function ParishChrome({ children }: { children: ReactNode }) {
           {/* Actions */}
           <div className="flex shrink-0 items-center gap-1.5">
             <button
+              type="button"
               onClick={() => setDark(!dark)}
               className="icon-button"
-              aria-label={
-                dark ? 'Switch to light mode' : 'Switch to dark mode'
-              }
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {dark ? (
                 <Sun className="h-[18px] w-[18px]" />
@@ -174,9 +170,11 @@ export function ParishChrome({ children }: { children: ReactNode }) {
               Plan a visit
             </Link>
 
+            {/* Mobile and tablet menu button */}
             <button
+              type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="icon-button lg:hidden"
+              className="icon-button xl:hidden"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
@@ -197,21 +195,21 @@ export function ParishChrome({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile navigation */}
+        {/* Mobile and tablet navigation */}
         <div
           id="mobile-navigation"
-          className={`mx-auto mt-2 w-[calc(100%-24px)] overflow-hidden rounded-[26px] border border-current/5 bg-[#f8f5ee] shadow-xl transition-all duration-300 dark:bg-[#1c1b18] lg:hidden ${
+          className={`mx-auto mt-2 w-[calc(100%-24px)] overflow-hidden rounded-[26px] border border-current/5 bg-[#f8f5ee] shadow-xl transition-all duration-300 dark:bg-[#1c1b18] xl:hidden ${
             menuOpen
               ? 'max-h-[85vh] overflow-y-auto p-4 opacity-100'
               : 'max-h-0 border-0 p-0 opacity-0'
           }`}
           aria-hidden={!menuOpen}
+          inert={!menuOpen}
         >
           {allNav.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              tabIndex={menuOpen ? 0 : -1}
               aria-current={isActive(href) ? 'page' : undefined}
               className={`flex items-center justify-between border-b border-current/10 px-3 py-3.5 font-serif text-lg transition last:border-0 hover:pl-5 ${
                 isActive(href)
@@ -226,7 +224,6 @@ export function ParishChrome({ children }: { children: ReactNode }) {
 
           <Link
             href="/contact"
-            tabIndex={menuOpen ? 0 : -1}
             className="mt-4 flex items-center justify-center rounded-full bg-[#8b2635] px-5 py-3 text-sm font-semibold text-white"
           >
             Plan a visit
@@ -271,6 +268,9 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                   ['Parish events', '/events'],
                   ['Photo gallery', '/gallery'],
                   ['Catholic calendar', '/calendar'],
+                  ['Prayer library', '/prayer'],
+                  ['Parish updates', '/updates'],
+                  ['Member sign in', '/account'],
                 ].map(([label, href]) => (
                   <Link
                     key={href}
@@ -326,6 +326,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             <div className="flex flex-wrap gap-5">
               <Link href="/prayer">Prayer</Link>
               <Link href="/updates">Updates</Link>
+              <Link href="/account">Member sign in</Link>
               <Link href="/contact">Contact</Link>
             </div>
           </div>
