@@ -1,10 +1,11 @@
 
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { Arrow } from '@/components/parish/Icons'
 import { MediaImage } from '@/components/parish/MediaImage'
 import { PageHero } from '@/components/parish/PageHero'
+import { Reveal } from '@/components/parish/Reveal'
 import { getEvents, getParishPage } from '@/lib/parish-data'
-import type { ReactNode } from 'react'
 
 function EventCard({
   event,
@@ -75,7 +76,7 @@ function EventCard({
   )
 }
 
-function EmptyState({ children }: { children: React.ReactNode }) {
+function EmptyState({ children }: { children: ReactNode }) {
   return (
     <div className="rounded-2xl border border-current/10 bg-current/[.025] px-6 py-10 text-center">
       <p className="font-serif text-2xl">{children}</p>
@@ -106,113 +107,135 @@ export default async function EventsPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={page?.eyebrow || 'Parish life'}
-        title={page?.title || 'Gather. Grow.'}
-        accent={page?.accent || 'Celebrate.'}
-        intro={
-          page?.introduction ||
-          'Come deepen your faith, meet a friend, or offer your hands in service.'
-        }
-      />
+      <Reveal>
+        <PageHero
+          eyebrow={page?.eyebrow || 'Parish life'}
+          title={page?.title || 'Gather. Grow.'}
+          accent={page?.accent || 'Celebrate.'}
+          intro={
+            page?.introduction ||
+            'Come deepen your faith, meet a friend, or offer your hands in service.'
+          }
+        />
+      </Reveal>
 
       {/* HAPPENING NOW */}
       <section className="section-shell py-14 sm:py-18">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">Happening now</p>
-            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
-              Life in our parish.
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
-              Share in the celebrations, gatherings and moments that bring
-              our parish family together.
-            </p>
-          </div>
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Happening now</p>
+              <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
+                Life in our parish.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
+                Share in the celebrations, gatherings and moments that bring
+                our parish family together.
+              </p>
+            </div>
 
-          <span className="text-[10px] uppercase tracking-wider text-current/45">
-            {present.length} live {present.length === 1 ? 'event' : 'events'}
-          </span>
-        </div>
+            <span className="text-[10px] uppercase tracking-wider text-current/45">
+              {present.length} live {present.length === 1 ? 'event' : 'events'}
+            </span>
+          </div>
+        </Reveal>
 
         {present.length ? (
           <div className="space-y-5">
             {featuredEvent && (
-              <EventCard event={featuredEvent} featured />
+              <Reveal>
+                <EventCard event={featuredEvent} featured />
+              </Reveal>
             )}
 
             {remainingPresent.length > 0 && (
               <div className="grid gap-5 sm:grid-cols-2">
-                {remainingPresent.map((event) => (
-                  <EventCard key={event.id} event={event} />
+                {remainingPresent.map((event, index) => (
+                  <Reveal key={event.id} delay={index * 140}>
+                    <EventCard event={event} />
+                  </Reveal>
                 ))}
               </div>
             )}
           </div>
         ) : (
-          <EmptyState>
-            A moment between celebrations.
-          </EmptyState>
+          <Reveal>
+            <EmptyState>
+              A moment between celebrations.
+            </EmptyState>
+          </Reveal>
         )}
       </section>
 
       {/* UPCOMING EVENTS */}
       <section className="bg-[#221e1a] py-14 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-20">
         <div className="section-shell">
-          <div className="mb-8">
-            <p className="eyebrow text-[#d69e7b]">Future events</p>
-            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
-              Make room for
-              <span className="block italic text-[#d69e7b]">
-                what is coming.
-              </span>
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
-              Plan ahead and join us for upcoming parish celebrations,
-              activities and opportunities to grow together.
-            </p>
-          </div>
+          <Reveal>
+            <div className="mb-8">
+              <p className="eyebrow text-[#d69e7b]">Future events</p>
+              <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
+                Make room for
+                <span className="block italic text-[#d69e7b]">
+                  what is coming.
+                </span>
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
+                Plan ahead and join us for upcoming parish celebrations,
+                activities and opportunities to grow together.
+              </p>
+            </div>
+          </Reveal>
 
           {future.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {future.map((event) => (
-                <EventCard key={event.id} event={event} />
+              {future.map((event, index) => (
+                <Reveal key={event.id} delay={index * 120}>
+                  <EventCard event={event} />
+                </Reveal>
               ))}
             </div>
           ) : (
-            <EmptyState>
-              Upcoming events will be published here.
-            </EmptyState>
+            <Reveal>
+              <EmptyState>
+                Upcoming events will be published here.
+              </EmptyState>
+            </Reveal>
           )}
         </div>
       </section>
 
       {/* PAST EVENTS */}
       <section className="section-shell py-14 sm:py-20">
-        <div className="mb-8 max-w-2xl">
-          <p className="eyebrow">Past events gallery</p>
-          <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
-            Memories that
-            <span className="block italic text-[#8b2635]">
-              bring us together.
-            </span>
-          </h2>
-          <p className="mt-4 text-sm leading-6 text-current/60">
-            Revisit the special moments in our parish life. Select an event
-            to explore its photographs and videos.
-          </p>
-        </div>
+        <Reveal>
+          <div className="mb-8 max-w-2xl">
+            <p className="eyebrow">Past events gallery</p>
+            <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
+              Memories that
+              <span className="block italic text-[#8b2635]">
+                bring us together.
+              </span>
+            </h2>
+            <p className="mt-4 text-sm leading-6 text-current/60">
+              Revisit the special moments in our parish life. Select an event
+              to explore its photographs and videos.
+            </p>
+          </div>
+        </Reveal>
 
         {past.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {past.map((event) => (
-              <EventCard key={event.id} event={event} />
+            {past.map((event, index) => (
+              <Reveal key={event.id} delay={index * 120}>
+                <EventCard event={event} />
+              </Reveal>
             ))}
           </div>
         ) : (
-          <EmptyState>
-            Past event galleries will appear here.
-          </EmptyState>
+          <Reveal>
+            <EmptyState>
+              Past event galleries will appear here.
+            </EmptyState>
+          </Reveal>
         )}
       </section>
     </>
