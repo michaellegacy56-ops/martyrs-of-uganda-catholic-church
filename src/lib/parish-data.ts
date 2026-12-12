@@ -9,6 +9,7 @@ export async function getParishPage(slug: string): Promise<ParishPage | null> {
 
 export async function getEvents(): Promise<Event[]> {
   const payload = await getPayloadClient()
+
   const result = await payload.find({
     collection: 'events',
     overrideAccess: false,
@@ -16,6 +17,7 @@ export async function getEvents(): Promise<Event[]> {
     limit: 100,
     sort: 'startDate',
   })
+
   return result.docs
 }
 
@@ -25,6 +27,7 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
 
 export async function getLiturgies() {
   const payload = await getPayloadClient()
+
   const result = await payload.find({
     collection: 'liturgies',
     overrideAccess: false,
@@ -32,11 +35,13 @@ export async function getLiturgies() {
     limit: 100,
     sort: '_order',
   })
+
   return result.docs
 }
 
 export async function getCalendarEntries() {
   const payload = await getPayloadClient()
+
   const result = await payload.find({
     collection: 'catholic-calendar',
     overrideAccess: false,
@@ -44,11 +49,13 @@ export async function getCalendarEntries() {
     limit: 100,
     sort: 'date',
   })
+
   return result.docs
 }
 
 export async function getGalleryImages(): Promise<Media[]> {
   const payload = await getPayloadClient()
+
   const result = await payload.find({
     collection: 'media',
     overrideAccess: false,
@@ -57,5 +64,5 @@ export async function getGalleryImages(): Promise<Media[]> {
     sort: '-createdAt',
   })
 
-  return result.docs.filter((item) => item.mimeType?.startsWith('image/'))
+  return result.docs
 }
