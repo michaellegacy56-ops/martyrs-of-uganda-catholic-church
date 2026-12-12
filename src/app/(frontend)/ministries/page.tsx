@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PageHero } from '@/components/parish/PageHero'
 import { Arrow } from '@/components/parish/Icons'
+import { Reveal } from '@/components/parish/Reveal'
 
 const ministries = [
   {
@@ -58,110 +59,117 @@ const ministries = [
 export default function MinistriesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Serve and belong"
-        title="Find your place."
-        accent="Share your gifts."
-        intro="Every member of the Church has gifts to offer. Discover ways to take part in worship, formation, fellowship and service."
-      />
+      <Reveal>
+        <PageHero
+          eyebrow="Serve and belong"
+          title="Find your place."
+          accent="Share your gifts."
+          intro="Every member of the Church has gifts to offer. Discover ways to take part in worship, formation, fellowship and service."
+        />
+      </Reveal>
 
       <section className="section-shell py-14 sm:py-20">
-        <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
-          <div>
-            <p className="eyebrow">Life in our parish</p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-6xl">
-              Many gifts.
-              <span className="block italic text-[#8b2635]">
-                One community.
-              </span>
-            </h2>
+        <Reveal>
+          <div className="mb-10 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-end">
+            <div>
+              <p className="eyebrow">Life in our parish</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-6xl">
+                Many gifts.
+                <span className="block italic text-[#8b2635]">
+                  One community.
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-xl text-sm leading-7 text-current/60">
+              Our ministries bring people together to worship, learn, support
+              one another and put the Gospel into practice. Explore the
+              opportunities to serve.
+            </p>
           </div>
+        </Reveal>
 
-          <p className="max-w-xl text-sm leading-7 text-current/60">
-            Our ministries bring people together to worship, learn, support
-            one another and put the Gospel into practice. Explore the
-            opportunities to serve.
-          </p>
-        </div>
-
-        <div className="mb-8 flex items-center justify-between border-y border-current/10 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[.15em] text-current/55">
-            Parish ministries
-          </p>
-          <p className="text-xs text-current/45">
-            08 opportunities to serve
-          </p>
-        </div>
+        <Reveal delay={120}>
+          <div className="mb-8 flex items-center justify-between border-y border-current/10 py-4">
+            <p className="text-xs font-semibold uppercase tracking-[.15em] text-current/55">
+              Parish ministries
+            </p>
+            <p className="text-xs text-current/45">
+              08 opportunities to serve
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ministries.map((ministry, index) => (
-            <article
-              key={ministry.name}
-              className="group overflow-hidden rounded-2xl border border-current/10 bg-current/[.025] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="relative h-52 overflow-hidden sm:h-60">
-                <Image
-                  src={ministry.image}
-                  alt={ministry.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
+            <Reveal key={ministry.name} delay={index * 120}>
+              <article className="group h-full overflow-hidden rounded-2xl border border-current/10 bg-current/[.025] transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <div className="relative h-52 overflow-hidden sm:h-60">
+                  <Image
+                    src={ministry.image}
+                    alt={ministry.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-                <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-white backdrop-blur">
-                  {ministry.category}
-                </span>
+                  <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                    {ministry.category}
+                  </span>
 
-                <span className="absolute bottom-5 left-5 font-serif text-3xl text-white/90">
-                  0{index + 1}
-                </span>
-              </div>
+                  <span className="absolute bottom-5 left-5 font-serif text-3xl text-white/90">
+                    0{index + 1}
+                  </span>
+                </div>
 
-              <div className="p-5 sm:p-6">
-                <h3 className="font-serif text-2xl leading-tight">
-                  {ministry.name}
-                </h3>
+                <div className="p-5 sm:p-6">
+                  <h3 className="font-serif text-2xl leading-tight">
+                    {ministry.name}
+                  </h3>
 
-                <p className="mt-3 text-sm leading-7 text-current/60">
-                  {ministry.description}
-                </p>
-              </div>
-            </article>
+                  <p className="mt-3 text-sm leading-7 text-current/60">
+                    {ministry.description}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="bg-[#221e1a] py-16 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-24">
-        <div className="section-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="eyebrow text-[#d69e7b]">Your gifts matter</p>
+      <Reveal>
+        <section className="bg-[#221e1a] py-16 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-24">
+          <div className="section-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="eyebrow text-[#d69e7b]">Your gifts matter</p>
 
-            <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight sm:text-6xl">
-              There is a place
-              <span className="block italic text-[#d69e7b]">
-                for you here.
-              </span>
-            </h2>
+              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight sm:text-6xl">
+                There is a place
+                <span className="block italic text-[#d69e7b]">
+                  for you here.
+                </span>
+              </h2>
 
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-current/65">
-              Interested in joining a ministry? Speak with a parish
-              representative after Mass or contact the parish office
-              to learn about current groups, training and safeguarding
-              requirements.
-            </p>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-current/65">
+                Interested in joining a ministry? Speak with a parish
+                representative after Mass or contact the parish office
+                to learn about current groups, training and safeguarding
+                requirements.
+              </p>
+            </div>
+
+            <Link
+              href="/contact"
+              className="inline-flex w-fit items-center gap-3 rounded-full bg-[#8b2635] px-7 py-4 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#a33a49]"
+            >
+              Ask about ministries
+              <Arrow className="h-4 w-4" />
+            </Link>
           </div>
-
-          <Link
-            href="/contact"
-            className="inline-flex w-fit items-center gap-3 rounded-full bg-[#8b2635] px-7 py-4 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#a33a49]"
-          >
-            Ask about ministries
-            <Arrow className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
+        </section>
+      </Reveal>
     </>
   )
 }
