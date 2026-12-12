@@ -12,64 +12,73 @@ function EventCard({
   event: Awaited<ReturnType<typeof getEvents>>[number]
   featured?: boolean
 }) {
-  const date = new Intl.DateTimeFormat('en-US', {
-    month: 'long',
+  const date = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
+    month: 'short',
     year: 'numeric',
   }).format(new Date(event.startDate))
 
   return (
     <Link
       href={`/events/${event.slug}`}
-      className={`event-preview group block ${
-        featured ? 'md:col-span-2' : ''
-      }`}
+      className="event-preview group block"
     >
       <article
-        className={`relative overflow-hidden rounded-[1.8rem] bg-[#312b25] text-white ${
-          featured ? 'min-h-[520px]' : 'min-h-[440px]'
+        className={`relative overflow-hidden rounded-2xl bg-[#312b25] text-white ${
+          featured ? 'min-h-[340px] md:min-h-[390px]' : 'min-h-[280px] md:min-h-[320px]'
         }`}
       >
-        <MediaImage media={event.previewImage} alt={`${event.title} preview`} />
+        <MediaImage
+          media={event.previewImage}
+          alt={`${event.title} preview`}
+        />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/20 transition duration-500 group-hover:from-black/95" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 transition duration-500 group-hover:from-black/95" />
 
-        <div className="absolute inset-0 flex flex-col p-6 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <span className="rounded-full bg-white/90 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[#241f1b]">
+        <div className="absolute inset-0 flex flex-col p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <span className="rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#241f1b]">
               {event.temporalStatus}
             </span>
 
-            <span className="rounded-full border border-white/30 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[.14em] backdrop-blur">
+            <span className="rounded-full border border-white/30 bg-black/20 px-3 py-1.5 text-[9px] uppercase tracking-wider backdrop-blur">
               {event.category}
             </span>
           </div>
 
           <div className="mt-auto">
-            <p className="text-xs uppercase tracking-[.13em] text-white/70">
+            <p className="text-[11px] uppercase tracking-wider text-white/65">
               {date} · {event.location}
             </p>
 
             <h3
-              className={`mt-3 font-serif leading-[1.05] ${
-                featured ? 'text-5xl sm:text-6xl' : 'text-4xl'
+              className={`mt-2 font-serif leading-tight ${
+                featured ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
               }`}
             >
               {event.title}
             </h3>
 
-            <p className="mt-4 max-w-lg text-sm leading-7 text-white/70">
+            <p className="mt-3 max-w-lg text-xs leading-6 text-white/70 sm:text-sm">
               {event.summary}
             </p>
 
-            <span className="mt-7 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[.13em]">
+            <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider">
               Explore event
-              <Arrow className="h-4 w-4 transition group-hover:translate-x-2" />
+              <Arrow className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>
           </div>
         </div>
       </article>
     </Link>
+  )
+}
+
+function EmptyState({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-current/10 bg-current/[.025] px-6 py-10 text-center">
+      <p className="font-serif text-2xl">{children}</p>
+    </div>
   )
 }
 
@@ -80,14 +89,19 @@ export default async function EventsPage() {
   ])
 
   const present = events.filter(
-    (event) => event.temporalStatus === 'present'
+    (event) => event.temporalStatus === 'present',
   )
+
   const future = events.filter(
-    (event) => event.temporalStatus === 'future'
+    (event) => event.temporalStatus === 'future',
   )
+
   const past = events
     .filter((event) => event.temporalStatus === 'past')
     .reverse()
+
+  const featuredEvent = present[0]
+  const remainingPresent = present.slice(1)
 
   return (
     <>
@@ -101,95 +115,103 @@ export default async function EventsPage() {
         }
       />
 
-      <section className="section-shell py-24 sm:py-32">
-        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      {/* HAPPENING NOW */}
+      <section className="section-shell py-14 sm:py-18">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Happening now</p>
-            <h2 className="mt-5 font-serif text-5xl sm:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
               Life in our parish.
             </h2>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-current/60">
-              Share in the celebrations, gatherings and moments that bring our
-              parish family together.
+            <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
+              Share in the celebrations, gatherings and moments that bring
+              our parish family together.
             </p>
           </div>
 
-          <span className="text-xs uppercase tracking-[.16em] text-current/45">
+          <span className="text-[10px] uppercase tracking-wider text-current/45">
             {present.length} live {present.length === 1 ? 'event' : 'events'}
           </span>
         </div>
 
         {present.length ? (
-          <div className="grid gap-5 md:grid-cols-2">
-            {present.map((event) => (
-              <EventCard key={event.id} event={event} featured />
-            ))}
+          <div className="space-y-5">
+            {featuredEvent && (
+              <EventCard event={featuredEvent} featured />
+            )}
+
+            {remainingPresent.length > 0 && (
+              <div className="grid gap-5 sm:grid-cols-2">
+                {remainingPresent.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
-          <div className="rounded-[1.8rem] border border-current/10 bg-current/[.025] px-6 py-16 text-center">
-            <h3 className="font-serif text-3xl">A moment between celebrations.</h3>
-            <p className="mt-4 text-sm text-current/55">
-              No live events right now. See what is coming next.
-            </p>
-          </div>
+          <EmptyState>
+            A moment between celebrations.
+          </EmptyState>
         )}
       </section>
 
-      <section className="bg-[#221e1a] py-24 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-32">
+      {/* UPCOMING EVENTS */}
+      <section className="bg-[#221e1a] py-14 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-20">
         <div className="section-shell">
-          <div className="mb-12">
+          <div className="mb-8">
             <p className="eyebrow text-[#d69e7b]">Future events</p>
-            <h2 className="mt-5 font-serif text-5xl sm:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
               Make room for
               <span className="block italic text-[#d69e7b]">
                 what is coming.
               </span>
             </h2>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-current/60">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-current/60">
               Plan ahead and join us for upcoming parish celebrations,
               activities and opportunities to grow together.
             </p>
           </div>
 
           {future.length ? (
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {future.map((event) => (
                 <EventCard key={event.id} event={event} />
               ))}
             </div>
           ) : (
-            <p className="rounded-[1.8rem] border border-current/15 p-12 text-center text-sm text-current/55">
+            <EmptyState>
               Upcoming events will be published here.
-            </p>
+            </EmptyState>
           )}
         </div>
       </section>
 
-      <section className="section-shell py-24 sm:py-32">
-        <div className="mb-12 max-w-2xl">
+      {/* PAST EVENTS */}
+      <section className="section-shell py-14 sm:py-20">
+        <div className="mb-8 max-w-2xl">
           <p className="eyebrow">Past events gallery</p>
-          <h2 className="mt-5 font-serif text-5xl leading-tight sm:text-6xl">
+          <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">
             Memories that
             <span className="block italic text-[#8b2635]">
               bring us together.
             </span>
           </h2>
-          <p className="mt-6 text-sm leading-7 text-current/60">
+          <p className="mt-4 text-sm leading-6 text-current/60">
             Revisit the special moments in our parish life. Select an event
-            to explore its complete collection of photographs and videos.
+            to explore its photographs and videos.
           </p>
         </div>
 
         {past.length ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
           </div>
         ) : (
-          <p className="rounded-[1.8rem] border border-current/10 bg-current/[.025] p-12 text-center text-sm text-current/55">
+          <EmptyState>
             Past event galleries will appear here.
-          </p>
+          </EmptyState>
         )}
       </section>
     </>
