@@ -1,7 +1,10 @@
 
 import type { CollectionConfig } from 'payload'
 import { createFolderField, createTagField } from 'payload'
-import { canEditGalleries } from '@/lib/admin-roles'
+import {
+  canEditGalleries,
+  isSuperAdmin,
+} from '@/lib/admin-roles'
 import {
   revalidateAllPublicContent,
   revalidateAllPublicContentDelete,
@@ -11,11 +14,11 @@ export const Media: CollectionConfig = {
   slug: 'media',
 
   access: {
-    read: () => true,
-    create: canEditGalleries,
-    update: canEditGalleries,
-    delete: canEditGalleries,
-  },
+  read: () => true,
+  create: canEditGalleries,
+  update: canEditGalleries,
+  delete: isSuperAdmin,
+},
 
   fields: [
     {
