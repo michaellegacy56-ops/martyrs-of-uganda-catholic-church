@@ -28,7 +28,6 @@ export function ParishChrome({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false)
   const [themeLoaded, setThemeLoaded] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [navVisible, setNavVisible] = useState(true)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -53,21 +52,6 @@ export function ParishChrome({ children }: { children: ReactNode }) {
   }, [pathname])
 
   useEffect(() => {
-    let lastY = window.scrollY
-
-    const onScroll = () => {
-      const currentY = window.scrollY
-
-      setNavVisible(currentY < 80 || currentY < lastY || menuOpen)
-      lastY = currentY
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [menuOpen])
-
-  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
@@ -83,11 +67,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#f3efe7] text-[#231f1b] transition-colors duration-500 dark:bg-[#131311] dark:text-[#f5f0e8]">
       {/* Navigation */}
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ${
-          navVisible || menuOpen ? 'translate-y-0' : '-translate-y-full'
-        }`}
-      >
+      <header className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto mt-3 flex w-[calc(100%-24px)] max-w-[1440px] items-center justify-between gap-3 rounded-full border border-white/50 bg-[#f8f5ee]/95 px-4 py-3 shadow-[0_8px_40px_rgba(34,27,19,.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1c1b18]/95 sm:mt-4 sm:px-6">
           {/* Church logo */}
           <Link
