@@ -89,6 +89,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="mx-auto mt-3 flex w-[calc(100%-24px)] max-w-[1440px] items-center justify-between gap-3 rounded-full border border-white/50 bg-[#f8f5ee]/95 px-4 py-3 shadow-[0_8px_40px_rgba(34,27,19,.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1c1b18]/95 sm:mt-4 sm:px-6">
+          {/* Church logo */}
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2.5"
@@ -104,52 +105,9 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          {/* Desktop navigation */}
-          <nav
-            className="hidden items-center gap-4 xl:flex"
-            aria-label="Main navigation"
-          >
-            {primaryNav.map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={isActive(href) ? 'page' : undefined}
-                className={`nav-link whitespace-nowrap text-sm font-medium ${
-                  isActive(href) ? 'active' : ''
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-
-            <details className="group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-1.5 px-2 py-2 text-sm font-medium text-current/70 transition hover:text-current [&::-webkit-details-marker]:hidden">
-                More
-                <span className="text-[10px] transition group-open:rotate-180">
-                  ↓
-                </span>
-              </summary>
-
-              <div className="absolute right-0 top-full mt-3 w-52 overflow-hidden rounded-2xl border border-current/10 bg-[#f8f5ee] p-2 shadow-xl dark:bg-[#1c1b18]">
-                {secondaryNav.map(([label, href]) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className={`block rounded-xl px-4 py-3 text-sm transition hover:bg-current/5 ${
-                      isActive(href)
-                        ? 'font-semibold text-[#8b2635] dark:text-[#e9bd93]'
-                        : ''
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </details>
-          </nav>
-
-          {/* Actions */}
+          {/* Header actions */}
           <div className="flex shrink-0 items-center gap-1.5">
+            {/* Theme toggle */}
             <button
               type="button"
               onClick={() => setDark(!dark)}
@@ -163,6 +121,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
               )}
             </button>
 
+            {/* Plan a visit */}
             <Link
               href="/contact"
               className="hidden rounded-full bg-[#8b2635] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#721d2a] sm:block"
@@ -170,14 +129,14 @@ export function ParishChrome({ children }: { children: ReactNode }) {
               Plan a visit
             </Link>
 
-            {/* Mobile and tablet menu button */}
+            {/* Navigation menu button - ALL DEVICES */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="icon-button xl:hidden"
+              className="icon-button"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
+              aria-controls="site-navigation"
             >
               <span className="relative block h-4 w-5">
                 <span
@@ -195,40 +154,36 @@ export function ParishChrome({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile and tablet navigation */}
-        <div
-          id="mobile-navigation"
-          className={`mx-auto mt-2 w-[calc(100%-24px)] overflow-hidden rounded-[26px] border border-current/5 bg-[#f8f5ee] shadow-xl transition-all duration-300 dark:bg-[#1c1b18] xl:hidden ${
-            menuOpen
-              ? 'max-h-[85vh] overflow-y-auto p-4 opacity-100'
-              : 'max-h-0 border-0 p-0 opacity-0'
-          }`}
-          aria-hidden={!menuOpen}
-          inert={!menuOpen}
-        >
-          {allNav.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActive(href) ? 'page' : undefined}
-              className={`flex items-center justify-between border-b border-current/10 px-3 py-3.5 font-serif text-lg transition last:border-0 hover:pl-5 ${
-                isActive(href)
-                  ? 'text-[#8b2635] dark:text-[#e9bd93]'
-                  : ''
-              }`}
-            >
-              {label}
-              <Arrow className="h-4 w-4 text-[#8b2635]" />
-            </Link>
-          ))}
-
-          <Link
-            href="/contact"
-            className="mt-4 flex items-center justify-center rounded-full bg-[#8b2635] px-5 py-3 text-sm font-semibold text-white"
+        {/* Full navigation menu - ALL DEVICES */}
+        {menuOpen && (
+          <div
+            id="site-navigation"
+            className="mx-auto mt-2 max-h-[85vh] w-[calc(100%-24px)] max-w-[1440px] overflow-y-auto rounded-[26px] border border-current/5 bg-[#f8f5ee] p-4 opacity-100 shadow-xl dark:bg-[#1c1b18]"
           >
-            Plan a visit
-          </Link>
-        </div>
+            {allNav.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? 'page' : undefined}
+                className={`flex items-center justify-between border-b border-current/10 px-3 py-3.5 font-serif text-lg transition last:border-0 hover:pl-5 ${
+                  isActive(href)
+                    ? 'text-[#8b2635] dark:text-[#e9bd93]'
+                    : ''
+                }`}
+              >
+                {label}
+                <Arrow className="h-4 w-4 text-[#8b2635]" />
+              </Link>
+            ))}
+
+            <Link
+              href="/contact"
+              className="mt-4 flex items-center justify-center rounded-full bg-[#8b2635] px-5 py-3 text-sm font-semibold text-white"
+            >
+              Plan a visit
+            </Link>
+          </div>
+        )}
       </header>
 
       {/* Page content */}
