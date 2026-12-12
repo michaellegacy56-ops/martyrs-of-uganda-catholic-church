@@ -1,6 +1,7 @@
 
 import Image from 'next/image'
 import { PageHero } from '@/components/parish/PageHero'
+import { Reveal } from '@/components/parish/Reveal'
 import { getParishPage } from '@/lib/parish-data'
 
 export default async function AboutPage() {
@@ -29,100 +30,114 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={page?.eyebrow || 'Our parish'}
-        title={page?.title || 'Rooted in faith.'}
-        accent={page?.accent || 'Open to all.'}
-        intro={
-          page?.introduction ||
-          "Martyrs' of Uganda Catholic Church is a place to worship, grow in faith and serve one another."
-        }
-      />
+      {/* PAGE HERO */}
+      <Reveal>
+        <PageHero
+          eyebrow={page?.eyebrow || 'Our parish'}
+          title={page?.title || 'Rooted in faith.'}
+          accent={page?.accent || 'Open to all.'}
+          intro={
+            page?.introduction ||
+            "Martyrs' of Uganda Catholic Church is a place to worship, grow in faith and serve one another."
+          }
+        />
+      </Reveal>
 
+      {/* OUR STORY */}
       <section className="section-shell grid gap-12 py-24 sm:py-32 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div className="relative min-h-[480px] overflow-hidden rounded-[2rem] bg-[#282019]">
-          <Image
-            src="/Uganda-Martyrs.jpg"
-            alt="The Uganda Martyrs"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-          <p className="absolute bottom-7 left-7 font-serif text-3xl text-white sm:text-4xl">
-            Faith. Hope. Witness.
-          </p>
-        </div>
+        <Reveal>
+          <div className="relative min-h-[480px] overflow-hidden rounded-[2rem] bg-[#282019]">
+            <Image
+              src="/Uganda-Martyrs.jpg"
+              alt="The Uganda Martyrs"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
 
-        <div className="flex flex-col justify-center lg:py-10">
-          <p className="eyebrow">Our story</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
 
-          <h2 className="mt-5 font-serif text-[clamp(2.8rem,5vw,4.8rem)] leading-[1.02] tracking-tight">
-            A community of
-            <span className="block italic text-[#8b2635]">
-              faith and hope.
-            </span>
-          </h2>
+            <p className="absolute bottom-7 left-7 font-serif text-3xl text-white sm:text-4xl">
+              Faith. Hope. Witness.
+            </p>
+          </div>
+        </Reveal>
 
-          <p className="mt-8 whitespace-pre-line text-base leading-8 text-current/65">
-            {page?.body ||
-              'The parish community is united by the celebration of the Eucharist, formation in the faith, prayer, fellowship and service. Through the sacraments and daily witness, parishioners are invited to grow closer to Christ and support one another.'}
-          </p>
+        <Reveal delay={180}>
+          <div className="flex flex-col justify-center lg:py-10">
+            <p className="eyebrow">Our story</p>
 
-          <div className="mt-9 h-px w-20 bg-[#8b2635]/50" />
+            <h2 className="mt-5 font-serif text-[clamp(2.8rem,5vw,4.8rem)] leading-[1.02] tracking-tight">
+              A community of
+              <span className="block italic text-[#8b2635]">
+                faith and hope.
+              </span>
+            </h2>
 
-          <p className="mt-6 text-xs uppercase tracking-[.18em] text-current/45">
-            Martyrs' of Uganda Catholic Church · Mamprobi, Accra
-          </p>
-        </div>
+            <p className="mt-8 whitespace-pre-line text-base leading-8 text-current/65">
+              {page?.body ||
+                'The parish community is united by the celebration of the Eucharist, formation in the faith, prayer, fellowship and service. Through the sacraments and daily witness, parishioners are invited to grow closer to Christ and support one another.'}
+            </p>
+
+            <div className="mt-9 h-px w-20 bg-[#8b2635]/50" />
+
+            <p className="mt-6 text-xs uppercase tracking-[.18em] text-current/45">
+              Martyrs' of Uganda Catholic Church · Mamprobi, Accra
+            </p>
+          </div>
+        </Reveal>
       </section>
 
+      {/* OUR PARISH VALUES */}
       <section className="bg-[#221e1a] py-24 text-[#f5f0e8] dark:bg-[#ebe3d7] dark:text-[#201d19] sm:py-32">
         <div className="section-shell">
-          <p className="eyebrow text-[#d69e7b]">What makes us one</p>
+          <Reveal>
+            <div>
+              <p className="eyebrow text-[#d69e7b]">What makes us one</p>
 
-          <h2 className="mt-5 max-w-2xl font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[1.02]">
-            One faith.
-            <span className="block italic text-[#d69e7b]">
-              One family.
-            </span>
-          </h2>
+              <h2 className="mt-5 max-w-2xl font-serif text-[clamp(2.8rem,5vw,5rem)] leading-[1.02]">
+                One faith.
+                <span className="block italic text-[#d69e7b]">
+                  One family.
+                </span>
+              </h2>
 
-          <p className="mt-6 max-w-xl text-sm leading-7 text-current/60">
-            Our parish life is shaped by the values that bring us closer to
-            Christ and to one another.
-          </p>
+              <p className="mt-6 max-w-xl text-sm leading-7 text-current/60">
+                Our parish life is shaped by the values that bring us closer to
+                Christ and to one another.
+              </p>
+            </div>
+          </Reveal>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {values.map((item) => (
-              <article
-                key={item.title}
-                className="group overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/[.04] dark:border-black/10 dark:bg-black/[.025]"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
-                </div>
+            {values.map((item, index) => (
+              <Reveal key={item.title} delay={index * 160}>
+                <article className="group h-full overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/[.04] dark:border-black/10 dark:bg-black/[.025]">
+                  <div className="relative h-64 overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
 
-                <div className="p-8">
-                  <span className="text-xs tracking-[.2em] text-[#d69e7b]">
-                    {item.number}
-                  </span>
+                  <div className="p-8">
+                    <span className="text-xs tracking-[.2em] text-[#d69e7b]">
+                      {item.number}
+                    </span>
 
-                  <h3 className="mt-5 font-serif text-4xl">
-                    {item.title}
-                  </h3>
+                    <h3 className="mt-5 font-serif text-4xl">
+                      {item.title}
+                    </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-current/60">
-                    {item.body}
-                  </p>
-                </div>
-              </article>
+                    <p className="mt-4 text-sm leading-7 text-current/60">
+                      {item.body}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
