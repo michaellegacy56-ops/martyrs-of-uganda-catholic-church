@@ -4,6 +4,7 @@ import { Arrow } from '@/components/parish/Icons'
 import { MediaImage } from '@/components/parish/MediaImage'
 import { PageHero } from '@/components/parish/PageHero'
 import { getEvents, getParishPage } from '@/lib/parish-data'
+import type { ReactNode } from 'react'
 
 function EventCard({
   event,
