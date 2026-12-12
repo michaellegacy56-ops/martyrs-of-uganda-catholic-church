@@ -22,14 +22,14 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
-      label: 'Image description',
+      label: 'Image or video description',
     },
     {
       name: 'caption',
       type: 'textarea',
-      label: 'Photo caption',
+      label: 'Photo or video caption',
       admin: {
-        description: 'Write the caption visitors will see beneath the photograph.',
+        description: 'Description displayed with this media on the parish website.',
       },
     },
     {
@@ -54,7 +54,9 @@ export const Media: CollectionConfig = {
   },
 
   upload: {
-    mimeTypes: ['image/*'],
+    bulkUpload: true,
+    mimeTypes: ['image/*', 'video/*'],
+
     modifyResponseHeaders: ({ headers }) => {
       headers.set(
         'Cache-Control',
