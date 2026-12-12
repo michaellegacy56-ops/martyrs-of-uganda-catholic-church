@@ -2,12 +2,10 @@ import type { CollectionConfig } from 'payload'
 import { revalidateEditorial, revalidateEditorialDelete } from '@/hooks/revalidateParish'
 import {
   canEditEvents,
-  canEditGalleries,
   canEditEventsField,
   canEditGalleriesField,
   isSuperAdmin,
 } from '@/lib/admin-roles'
-
 
 export const Events: CollectionConfig = {
   slug: 'events',
@@ -18,11 +16,11 @@ export const Events: CollectionConfig = {
     listSearchableFields: ['title', 'category', 'location'],
   },
   access: {
-    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
-    create: canEditEvents,
-    update: canEditGalleries,
-    delete: isSuperAdmin,
-  },
+  read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+  create: canEditEvents,
+  update: canEditEvents,
+  delete: isSuperAdmin,
+},
   versions: { drafts: true },
   hooks: {
     afterChange: [revalidateEditorial('events', 'event')],
