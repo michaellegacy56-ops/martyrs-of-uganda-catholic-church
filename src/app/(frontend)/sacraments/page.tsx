@@ -1,6 +1,7 @@
 
 import Link from 'next/link'
 import { PageHero } from '@/components/parish/PageHero'
+import { Reveal } from '@/components/parish/Reveal'
 
 const sacraments = [
   {
@@ -57,91 +58,96 @@ const sacraments = [
 export default function SacramentsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="The life of grace"
-        title="Seven sacraments."
-        accent="One life in Christ."
-        intro="The sacraments are signs of grace entrusted to the Church. They accompany us through the important moments of Christian life, from Baptism to the final journey home to God."
-      />
+      <Reveal>
+        <PageHero
+          eyebrow="The life of grace"
+          title="Seven sacraments."
+          accent="One life in Christ."
+          intro="The sacraments are signs of grace entrusted to the Church. They accompany us through the important moments of Christian life, from Baptism to the final journey home to God."
+        />
+      </Reveal>
 
       <section className="section-shell py-14 sm:py-20">
-        <div className="mb-10 max-w-2xl">
-          <p className="eyebrow">Our Catholic faith</p>
-          <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
-            Signs of God's grace.
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-current/60">
-            The seven sacraments are grouped into three parts of Christian
-            life: initiation, healing and service of communion.
-          </p>
-        </div>
+        <Reveal>
+          <div className="mb-10 max-w-2xl">
+            <p className="eyebrow">Our Catholic faith</p>
+            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">
+              Signs of God's grace.
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-current/60">
+              The seven sacraments are grouped into three parts of Christian
+              life: initiation, healing and service of communion.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid gap-5 md:grid-cols-2">
           {sacraments.map((sacrament, index) => (
-            <article
-              key={sacrament.name}
-              className="group rounded-3xl border border-current/10 bg-current/[.025] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#9d6247]/50 sm:p-9"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold tracking-[.18em] text-[#9d6247]">
-                  SACRAMENT 0{index + 1}
-                </span>
-                <span className="text-[10px] uppercase tracking-wider text-current/40">
-                  {sacrament.category}
-                </span>
-              </div>
+            <Reveal key={sacrament.name} delay={(index % 2) * 140}>
+              <article className="group h-full rounded-3xl border border-current/10 bg-current/[.025] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#9d6247]/50 sm:p-9">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-xs font-semibold tracking-[.18em] text-[#9d6247]">
+                    SACRAMENT 0{index + 1}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-wider text-current/40">
+                    {sacrament.category}
+                  </span>
+                </div>
 
-              <h3 className="mt-8 font-serif text-3xl sm:text-4xl">
-                {sacrament.name}
-              </h3>
+                <h3 className="mt-8 font-serif text-3xl sm:text-4xl">
+                  {sacrament.name}
+                </h3>
 
-              <p className="mt-3 text-sm font-medium text-[#9d6247]">
-                {sacrament.detail}
-              </p>
+                <p className="mt-3 text-sm font-medium text-[#9d6247]">
+                  {sacrament.detail}
+                </p>
 
-              <p className="mt-4 text-sm leading-7 text-current/60">
-                {sacrament.description}
-              </p>
-            </article>
+                <p className="mt-4 text-sm leading-7 text-current/60">
+                  {sacrament.description}
+                </p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="section-shell pb-16 sm:pb-24">
-        <div className="grid gap-8 overflow-hidden rounded-[2rem] bg-[#e3d6c4] p-7 text-[#241f1b] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#8b2635]">
-              Your journey of faith
-            </p>
+      <Reveal>
+        <section className="section-shell pb-16 sm:pb-24">
+          <div className="grid gap-8 overflow-hidden rounded-[2rem] bg-[#e3d6c4] p-7 text-[#241f1b] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#8b2635]">
+                Your journey of faith
+              </p>
 
-            <h2 className="mt-4 max-w-xl font-serif text-4xl sm:text-5xl">
-              Preparing for a sacrament.
-            </h2>
+              <h2 className="mt-4 max-w-xl font-serif text-4xl sm:text-5xl">
+                Preparing for a sacrament.
+              </h2>
 
-            <p className="mt-4 max-w-2xl text-sm leading-7 opacity-70">
-              Preparation, registration and celebration dates are arranged
-              locally. Contact the parish office for current requirements,
-              documents and preparation sessions.
-            </p>
+              <p className="mt-4 max-w-2xl text-sm leading-7 opacity-70">
+                Preparation, registration and celebration dates are arranged
+                locally. Contact the parish office for current requirements,
+                documents and preparation sessions.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full bg-[#8b2635] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#721d2a]"
+              >
+                Contact the parish office
+              </Link>
+
+              <Link
+                href="/liturgies"
+                className="inline-flex items-center justify-center rounded-full border border-[#241f1b]/20 px-7 py-4 text-center text-sm font-semibold transition hover:bg-white/40"
+              >
+                View Mass schedule
+              </Link>
+            </div>
           </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-[#8b2635] px-7 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#721d2a]"
-            >
-              Contact the parish office
-            </Link>
-
-            <Link
-              href="/liturgies"
-              className="inline-flex items-center justify-center rounded-full border border-[#241f1b]/20 px-7 py-4 text-center text-sm font-semibold transition hover:bg-white/40"
-            >
-              View Mass schedule
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </Reveal>
     </>
   )
 }
