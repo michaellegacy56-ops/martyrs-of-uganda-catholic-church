@@ -24,18 +24,27 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET!,
-  
-storage: [
-  vercelBlobStorage({
-    enabled: true,
-    collections: {
-      media: true,
+
+  storage: [
+    vercelBlobStorage({
+      enabled: true,
+      collections: {
+        media: true,
+      },
+      token: process.env.CHURCH_PUBLIC_READ_WRITE_TOKEN,
+      clientUploads: true,
+    }),
+  ],
+
+  upload: {
+    limits: {
+      files: 100,
+      fileSize: 500 * 1024 * 1024,
     },
-   token: process.env.CHURCH_PUBLIC_READ_WRITE_TOKEN,
-    clientUploads: true,
-  }),
-],
-  
+    requestSizeLimit: 550 * 1024 * 1024,
+    useTempFiles: true,
+  },
+
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL,
