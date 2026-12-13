@@ -5,10 +5,49 @@ import { Reveal } from '@/components/parish/Reveal'
 import { getPayloadClient } from '@/lib/payload'
 import { subscribeToParishUpdates } from './actions'
 
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Read parish announcements, Catholic calendar notices and event updates from Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana. Subscribe to stay connected with parish life."
+
 export const metadata: Metadata = {
-  title: "Parish Updates | Martyrs' of Uganda Catholic Church",
-  description:
-    'Parish announcements, Catholic calendar notices and event updates.',
+  title: 'Parish News, Announcements & Updates',
+  description,
+
+  alternates: {
+    canonical: '/updates',
+  },
+
+  keywords: [
+    'Catholic parish announcements Accra',
+    'Church updates Mamprobi',
+    'Catholic events Ghana',
+    'Parish news Accra',
+    'Catholic calendar notices',
+    'Catholic feast day announcements',
+    'Church activities Mamprobi',
+    'Parish newsletter Ghana',
+    'Catholic community updates',
+    "Martyrs' of Uganda Catholic Church",
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/updates`,
+    siteName: parishName,
+    title: `Parish News, Announcements & Updates | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `Parish News & Updates | ${parishName}`,
+    description,
+  },
 }
 
 type SearchParams = Promise<{ subscribed?: string; error?: string }>
