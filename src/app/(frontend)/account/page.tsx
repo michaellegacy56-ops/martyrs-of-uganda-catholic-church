@@ -6,10 +6,38 @@ import { Reveal } from '@/components/parish/Reveal'
 import { MemberAuth } from './MemberAuth'
 import { createClient } from '@/lib/supabase/server'
 
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  'Sign in or create a member account to stay connected with parish announcements, Catholic celebrations, Mass schedules and community activities at Martyrs of Uganda Catholic Church in Mamprobi, Accra.'
+
 export const metadata: Metadata = {
-  title: "Member Sign In | Martyrs' of Uganda Catholic Church",
-  description:
-    'Create or access your parish member account using email and password.',
+  title: 'Parish Member Sign In & Registration',
+  description,
+  alternates: {
+    canonical: '/account',
+  },
+  robots: {
+    index: false,
+    follow: true,
+    noarchive: true,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/account`,
+    siteName: parishName,
+    title: `Parish Member Access | ${parishName}`,
+    description,
+  },
+  twitter: {
+    card: 'summary',
+    title: `Parish Member Access | ${parishName}`,
+    description,
+  },
 }
 
 type Props = {
