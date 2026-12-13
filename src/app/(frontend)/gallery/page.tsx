@@ -1,7 +1,51 @@
 
+import type { Metadata } from 'next'
 import { getGalleryImages } from '@/lib/parish-data'
 import { GalleryExperience } from '@/components/parish/GalleryExperience'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Explore photos and videos of Martyrs' of Uganda Catholic Church in Mamprobi, Accra. Discover moments of Holy Mass, Catholic celebrations, parish events, fellowship, worship and community service."
+
+export const metadata: Metadata = {
+  title: 'Parish Photo & Video Gallery',
+  description,
+
+  alternates: {
+    canonical: '/gallery',
+  },
+
+  keywords: [
+    "Martyrs' of Uganda Catholic Church gallery",
+    'Catholic Church photos Accra',
+    'Catholic parish gallery Ghana',
+    'Church events Mamprobi',
+    'Catholic worship photos',
+    'Catholic celebrations Ghana',
+    'Church community activities Accra',
+    'Catholic parish videos',
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/gallery`,
+    siteName: parishName,
+    title: `Parish Photo & Video Gallery | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `Parish Photo & Video Gallery | ${parishName}`,
+    description,
+  },
+}
 
 export default async function GalleryPage() {
   const images = await getGalleryImages()
