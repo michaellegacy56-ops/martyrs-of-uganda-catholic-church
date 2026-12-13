@@ -74,9 +74,11 @@ export default async function HomePage() {
       </Reveal>
 
       {/* OUR PARISH */}
+     
+      {/* OUR PARISH */}
       <Reveal>
         <section className="section-shell py-20 sm:py-28 lg:py-36">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
               <p className="eyebrow">A home of faith · Mamprobi, Accra</p>
 
@@ -95,7 +97,7 @@ export default async function HomePage() {
               <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Link
                   href="/about"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#6f1d2a]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#6f1d2a] hover:shadow-xl"
                 >
                   Discover our parish
                   <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -107,19 +109,21 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-xl pb-10 pr-5">
-              <div className="absolute -right-1 top-5 h-[85%] w-[85%] rounded-[2rem] border border-[#8b2635]/30" />
+            <div className="relative mx-auto w-full max-w-xl pb-12 pr-5 sm:pb-14 sm:pr-8">
+              <div className="absolute -right-1 top-5 h-[85%] w-[85%] rounded-[2rem] border border-[#8b2635]/35" />
 
-              <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] bg-[#282019] shadow-xl sm:min-h-[530px]">
+              <div className="absolute -left-4 bottom-4 h-32 w-32 rounded-full bg-[#ae8751]/15 blur-3xl sm:h-48 sm:w-48" />
+
+              <div className="relative min-h-[430px] overflow-hidden rounded-[2rem] bg-[#282019] shadow-2xl sm:min-h-[550px]">
                 <Image
                   src="/our-lady-mary-statue.jpg"
                   alt="Statue of Our Lady Mary"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover transition duration-1000 hover:scale-105"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
                   <p className="text-xs uppercase tracking-[.22em] text-[#e5c28e]">
@@ -144,12 +148,12 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="absolute -bottom-1 right-0 h-32 w-32 overflow-hidden rounded-2xl border-4 border-[#eee7dc] shadow-xl sm:h-40 sm:w-40">
+              <div className="absolute -bottom-1 right-0 h-32 w-32 overflow-hidden rounded-2xl border-4 border-[#eee7dc] shadow-2xl transition duration-500 hover:-translate-y-2 sm:h-44 sm:w-44">
                 <Image
                   src="/communion-bible-chalice.jpg"
                   alt="Bible and chalice representing Holy Communion"
                   fill
-                  sizes="160px"
+                  sizes="176px"
                   className="object-cover"
                 />
               </div>
