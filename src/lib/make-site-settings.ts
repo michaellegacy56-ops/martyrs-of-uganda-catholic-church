@@ -1,3 +1,4 @@
+
 import rawSiteSettings from '../../.figma/make/site.json'
 
 export type MakeSiteSettings = {
@@ -27,7 +28,15 @@ export type MakeSiteSettings = {
   }
 }
 
-export const makeSiteSettings = rawSiteSettings as MakeSiteSettings
+const parishDescription =
+  "Martyrs' of Uganda Catholic Church is a Catholic parish in Mamprobi, Accra, Ghana. Join us for Holy Mass, prayer, sacraments, parish events and fellowship."
+
+const originalSettings = rawSiteSettings as MakeSiteSettings
+
+export const makeSiteSettings: MakeSiteSettings = {
+  ...originalSettings,
+  description: parishDescription,
+}
 
 export function sanitizeHtmlAttribute(value: string | undefined): string {
   return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
