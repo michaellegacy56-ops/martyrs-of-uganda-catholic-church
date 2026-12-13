@@ -1,8 +1,48 @@
 
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '@/components/parish/PageHero'
 import { Arrow } from '@/components/parish/Icons'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Contact Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana. Find our parish telephone number, email address, postal address and directions, and plan your visit for Holy Mass."
+
+export const metadata: Metadata = {
+  title: 'Contact Us & Plan Your Parish Visit',
+  description,
+  alternates: {
+    canonical: '/contact',
+  },
+  keywords: [
+    "Martyrs' of Uganda Catholic Church contact",
+    'Catholic Church Mamprobi contact',
+    'Catholic Church Accra Ghana',
+    'Catholic parish telephone Accra',
+    'Catholic church email Mamprobi',
+    'Visit Catholic Church Mamprobi',
+    'Mass times Mamprobi',
+    'Catholic parish directions Accra',
+  ],
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/contact`,
+    siteName: parishName,
+    title: `Contact Us & Plan Your Visit | ${parishName}`,
+    description,
+  },
+  twitter: {
+    card: 'summary',
+    title: `Contact Us & Plan Your Visit | ${parishName}`,
+    description,
+  },
+}
 
 const contactDetails = [
   {
