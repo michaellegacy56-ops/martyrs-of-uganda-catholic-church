@@ -300,3 +300,25 @@
     transition-duration: .01ms !important;
   }
 }
+/* Homepage cinematic hero animation */
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.hero-image {
+  animation: heroZoom 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image {
+    animation: none;
+    transform: none;
+  }
+}
