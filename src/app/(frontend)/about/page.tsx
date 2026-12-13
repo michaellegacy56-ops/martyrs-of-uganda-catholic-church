@@ -1,8 +1,60 @@
 
 import Image from 'next/image'
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
 import { getParishPage } from '@/lib/parish-data'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const fallbackDescription =
+  "Learn about Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana: our Catholic faith, parish story, worship, community and service."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getParishPage('about')
+
+  const pageTitle = page?.title || 'About Our Parish'
+  const description = (
+    page?.introduction || fallbackDescription
+  ).replace(/\s+/g, ' ').trim().slice(0, 160)
+
+  return {
+    title: pageTitle,
+    description,
+
+    alternates: {
+      canonical: '/about',
+    },
+
+    keywords: [
+      "Martyrs' of Uganda Catholic Church",
+      'About our parish',
+      'Catholic Church Mamprobi',
+      'Catholic Church Accra',
+      'Catholic community Ghana',
+      'Uganda Martyrs',
+      'Catholic worship and service',
+    ],
+
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: `${siteUrl}/about`,
+      siteName: parishName,
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+
+    twitter: {
+      card: 'summary',
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+  }
+}
 
 export default async function AboutPage() {
   const page = await getParishPage('about')
