@@ -21,7 +21,7 @@ export default async function HomePage() {
               fill
               priority
               sizes="100vw"
-             className="hero-image object-cover object-center"
+              className="hero-image object-cover object-center"
             />
 
             <div className="absolute inset-0 bg-gradient-to-r from-[#160f0c]/75 via-[#160f0c]/40 to-[#160f0c]/10" />
@@ -73,8 +73,6 @@ export default async function HomePage() {
         <TodayCatholicDay />
       </Reveal>
 
-      {/* OUR PARISH */}
-     
       {/* OUR PARISH */}
       <Reveal>
         <section className="section-shell py-20 sm:py-28 lg:py-36">
@@ -183,80 +181,96 @@ export default async function HomePage() {
 
               <Link
                 href="/liturgies"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#6f1d2a]"
+                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#8b2635] px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#6f1d2a] hover:shadow-xl"
               >
                 Mass and sacraments
-                <Arrow className="h-4 w-4" />
+                <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <article className="overflow-hidden rounded-[1.8rem] bg-[#eee5d9] text-[#282019] shadow-sm">
-                <div className="relative h-48 sm:h-56">
+              <article className="group overflow-hidden rounded-[1.8rem] bg-[#eee5d9] text-[#282019] shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                <div className="relative h-48 overflow-hidden sm:h-56">
                   <Image
                     src="/eucharistic-monstrance.jpg"
                     alt="The Eucharist displayed in a monstrance"
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition duration-700 group-hover:scale-110"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
+                  <span className="absolute bottom-5 left-6 rounded-full border border-white/30 bg-black/25 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-white backdrop-blur-md">
+                    Every Sunday
+                  </span>
                 </div>
 
                 <div className="p-7 sm:p-8">
-                  <span className="text-xs uppercase tracking-[.2em] text-[#8b2635]">
-                    Every Sunday
-                  </span>
+                  <h3 className="font-serif text-3xl">Sunday Mass</h3>
+                  <p className="mt-2 text-xs text-[#282019]/55">
+                    Join us for the celebration of the Eucharist.
+                  </p>
 
-                  <h3 className="mt-4 font-serif text-3xl">Sunday Mass</h3>
-
-                  <div className="mt-5 space-y-3">
-                    <div className="rounded-xl bg-white/70 p-4">
-                      <p className="text-xs text-[#282019]/50">First Mass</p>
-                      <p className="mt-1 text-xl font-semibold">7:00 am</p>
+                  <div className="mt-6 space-y-3">
+                    <div className="flex items-center justify-between rounded-xl bg-white/75 p-4 transition hover:bg-white">
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[.15em] text-[#282019]/50">
+                          First Mass
+                        </p>
+                        <p className="mt-1 text-2xl font-semibold">7:00 am</p>
+                      </div>
+                      <span className="font-serif text-2xl text-[#8b2635]">01</span>
                     </div>
 
-                    <div className="rounded-xl bg-white/70 p-4">
-                      <p className="text-xs text-[#282019]/50">Second Mass</p>
-                      <p className="mt-1 text-xl font-semibold">9:30 am</p>
+                    <div className="flex items-center justify-between rounded-xl bg-white/75 p-4 transition hover:bg-white">
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[.15em] text-[#282019]/50">
+                          Second Mass
+                        </p>
+                        <p className="mt-1 text-2xl font-semibold">9:30 am</p>
+                      </div>
+                      <span className="font-serif text-2xl text-[#8b2635]">02</span>
                     </div>
                   </div>
                 </div>
               </article>
 
-              <article className="overflow-hidden rounded-[1.8rem] bg-[#282019] text-[#f5f0e8] shadow-sm">
-                <div className="relative h-48 sm:h-56">
+              <article className="group overflow-hidden rounded-[1.8rem] bg-[#282019] text-[#f5f0e8] shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
+                <div className="relative h-48 overflow-hidden sm:h-56">
                   <Image
                     src="/holy-communion.jpg"
                     alt="Holy Communion during the celebration of Mass"
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition duration-700 group-hover:scale-110"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
+                  <span className="absolute bottom-5 left-6 rounded-full border border-white/30 bg-black/25 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-white backdrop-blur-md">
+                    During the week
+                  </span>
                 </div>
 
                 <div className="p-7 sm:p-8">
-                  <span className="text-xs uppercase tracking-[.2em] text-[#d69e7b]">
-                    During the week
-                  </span>
+                  <h3 className="font-serif text-3xl">Weekday Mass</h3>
+                  <p className="mt-2 text-xs text-white/50">
+                    Make time for prayer and daily worship.
+                  </p>
 
-                  <h3 className="mt-4 font-serif text-3xl">Weekday Mass</h3>
-
-                  <div className="mt-5 space-y-4 text-sm">
+                  <div className="mt-6 space-y-4 text-sm">
                     <div className="border-b border-white/15 pb-3">
                       <p className="text-white/50">
                         Monday, Wednesday & Thursday
                       </p>
-                      <p className="mt-1 text-lg font-semibold">6:00 am</p>
+                      <p className="mt-1 text-2xl font-semibold">6:00 am</p>
                     </div>
 
                     <div className="border-b border-white/15 pb-3">
                       <p className="text-white/50">Tuesday & Friday</p>
-                      <p className="mt-1 text-lg font-semibold">6:30 pm</p>
+                      <p className="mt-1 text-2xl font-semibold">6:30 pm</p>
                     </div>
 
                     <div>
                       <p className="text-white/50">Saturday</p>
-                      <p className="mt-1 text-lg font-semibold">6:30 am</p>
+                      <p className="mt-1 text-2xl font-semibold">6:30 am</p>
                     </div>
                   </div>
                 </div>
@@ -398,14 +412,14 @@ export default async function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-full bg-[#8b2635] px-6 py-3 text-sm font-semibold text-white"
+                className="rounded-full bg-[#8b2635] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#6f1d2a]"
               >
                 Plan a visit
               </Link>
 
               <Link
                 href="/donate"
-                className="rounded-full border border-[#241f1b]/20 px-6 py-3 text-sm font-semibold"
+                className="rounded-full border border-[#241f1b]/20 px-6 py-3 text-sm font-semibold transition hover:bg-[#241f1b] hover:text-white"
               >
                 Support the parish
               </Link>
