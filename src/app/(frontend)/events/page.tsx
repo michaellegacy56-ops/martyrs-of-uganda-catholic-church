@@ -1,11 +1,70 @@
 
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { Arrow } from '@/components/parish/Icons'
 import { MediaImage } from '@/components/parish/MediaImage'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
 import { getEvents, getParishPage } from '@/lib/parish-data'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const fallbackDescription =
+  "Discover upcoming Catholic parish events, celebrations, gatherings and community activities at Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getParishPage('events')
+
+  const pageTitle = page?.title
+    ? `${page.title}${page.accent ? ` ${page.accent}` : ''}`
+    : 'Parish Events & Celebrations'
+
+  const description = (
+    page?.introduction || fallbackDescription
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160)
+
+  return {
+    title: pageTitle,
+    description,
+
+    alternates: {
+      canonical: '/events',
+    },
+
+    keywords: [
+      'Catholic parish events Accra',
+      'Catholic events Mamprobi',
+      'Church celebrations Ghana',
+      'Catholic community activities Accra',
+      'Upcoming Catholic events',
+      'Parish gatherings Mamprobi',
+      'Catholic Church calendar Ghana',
+      "Martyrs' of Uganda Catholic Church",
+    ],
+
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: `${siteUrl}/events`,
+      siteName: parishName,
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+
+    twitter: {
+      card: 'summary',
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+  }
+}
 
 function EventCard({
   event,
