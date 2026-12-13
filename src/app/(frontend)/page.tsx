@@ -1,4 +1,5 @@
 
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Arrow } from '@/components/parish/Icons'
@@ -6,6 +7,71 @@ import { getParishPage } from '@/lib/parish-data'
 import { TodayCatholicDay } from '@/components/parish/TodayCatholicDay'
 import { Reveal } from '@/components/parish/Reveal'
 import { ChurchStructuredData } from '@/components/parish/ChurchStructuredData'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const fallbackDescription =
+  "Welcome to Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana. Join our Catholic community for Holy Mass, prayer, sacraments, parish activities, fellowship and service."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getParishPage('home')
+
+  const title = page?.title
+    ? `${page.title}${page.accent ? ` ${page.accent}` : ''}`
+    : 'Catholic Church in Mamprobi, Accra'
+
+  const description = (
+    page?.introduction || fallbackDescription
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160)
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: '/',
+    },
+    keywords: [
+      "Martyrs' of Uganda Catholic Church",
+      'Catholic Church Mamprobi',
+      'Catholic Church Accra Ghana',
+      'Catholic Mass times Mamprobi',
+      'Sunday Mass Accra',
+      'Catholic parish Ghana',
+      'Catholic sacraments Accra',
+      'Catholic prayer and worship',
+      'Uganda Martyrs Catholic Church',
+      'Catholic community Mamprobi',
+    ],
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: siteUrl,
+      siteName: parishName,
+      title: `${title} | ${parishName}`,
+      description,
+      images: [
+        {
+          url: `${siteUrl}/Uganda-Martyrs.jpg`,
+          width: 1200,
+          height: 630,
+          alt: "Martyrs' of Uganda Catholic Church",
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${parishName}`,
+      description,
+      images: [`${siteUrl}/Uganda-Martyrs.jpg`],
+    },
+  }
+}
 
 export default async function HomePage() {
   const page = await getParishPage('home')
