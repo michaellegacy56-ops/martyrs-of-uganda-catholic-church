@@ -30,7 +30,6 @@ const googleAnalyticsId = sanitizeHtmlAttribute(
 )
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
   'https://martyrs-of-uganda-catholic-church.vercel.app'
 
 export const metadata: Metadata = {
@@ -118,7 +117,10 @@ export default function RootLayout({
       <head>
         {renderHeadCustomCode(customScripts?.headStart, 'head-start')}
 
-        <meta name="google-site-verification" content="UmEFUFOLqw0jwickjhlbKidLIbSlirc7Evd-WbxUZAc" />
+        <meta
+          name="google-site-verification"
+          content="UmEFUFOLqw0jwickjhlbKidLIbSlirc7Evd-WbxUZAc"
+        />
 
         {renderHeadCustomCode(customScripts?.headEnd, 'head-end')}
       </head>
