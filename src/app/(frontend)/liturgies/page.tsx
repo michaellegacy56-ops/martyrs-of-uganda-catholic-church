@@ -1,7 +1,51 @@
 
 import Image from 'next/image'
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Find the regular Sunday, weekday and Saturday Mass schedules at Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana, along with parish prayer activities and sacramental information."
+
+export const metadata: Metadata = {
+  title: 'Holy Mass Times & Liturgies',
+  description,
+
+  alternates: {
+    canonical: '/liturgies',
+  },
+
+  keywords: [
+    'Catholic Mass times Mamprobi',
+    'Catholic Mass Accra',
+    'Sunday Mass Mamprobi',
+    'Weekday Catholic Mass Accra',
+    "Martyrs' of Uganda Catholic Church",
+    'Catholic liturgies Ghana',
+    'Catholic sacraments Accra',
+    'Catholic prayer activities',
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/liturgies`,
+    siteName: parishName,
+    title: `Holy Mass Times & Liturgies | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `Holy Mass Times & Liturgies | ${parishName}`,
+    description,
+  },
+}
 
 const massSchedule = [
   {
