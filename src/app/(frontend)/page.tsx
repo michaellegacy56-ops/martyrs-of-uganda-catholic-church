@@ -5,12 +5,15 @@ import { Arrow } from '@/components/parish/Icons'
 import { getParishPage } from '@/lib/parish-data'
 import { TodayCatholicDay } from '@/components/parish/TodayCatholicDay'
 import { Reveal } from '@/components/parish/Reveal'
+import { ChurchStructuredData } from '@/components/parish/ChurchStructuredData'
 
 export default async function HomePage() {
   const page = await getParishPage('home')
 
   return (
     <>
+      <ChurchStructuredData />
+
       {/* HERO SECTION */}
       <Reveal>
         <section className="relative min-h-[620px] p-2 sm:p-3">
