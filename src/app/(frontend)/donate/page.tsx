@@ -1,8 +1,60 @@
 
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
 import { getParishPage } from '@/lib/parish-data'
 import { DonationForm } from './DonationForm'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const fallbackDescription =
+  "Support Martyrs' of Uganda Catholic Church in Mamprobi, Accra, Ghana. Learn how your generosity helps sustain Catholic worship, faith formation, parish activities and charitable work."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getParishPage('donate')
+
+  const pageTitle = page?.title || 'Support Our Parish'
+  const description = (
+    page?.introduction || fallbackDescription
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160)
+
+  return {
+    title: pageTitle,
+    description,
+    alternates: {
+      canonical: '/donate',
+    },
+    keywords: [
+      "Martyrs' of Uganda Catholic Church donations",
+      'Support Catholic Church Accra',
+      'Church donations Ghana',
+      'Catholic parish giving Mamprobi',
+      'Support Catholic worship',
+      'Catholic charity and outreach Ghana',
+      'Church community support Accra',
+      'Parish giving and offerings',
+    ],
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: `${siteUrl}/donate`,
+      siteName: parishName,
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+    twitter: {
+      card: 'summary',
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+  }
+}
 
 export default async function DonatePage() {
   const page = await getParishPage('donate')
