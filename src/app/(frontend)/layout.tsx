@@ -17,9 +17,11 @@ const defaultTitle = "Martyrs' of Uganda Catholic Church"
 
 const title = makeSiteSettings.title ?? defaultTitle
 
+const defaultDescription =
+  "Martyrs' of Uganda Catholic Church is a Catholic parish in Mamprobi, Accra, Ghana. Join us for Holy Mass, prayer, sacraments, parish events and fellowship."
+
 const description =
-  makeSiteSettings.description ??
-  'Martyrs of Uganda Catholic Church is a Catholic community of worship, prayer, fellowship and service in Mamprobi, Accra, Ghana.'
+  makeSiteSettings.description ?? defaultDescription
 
 const favicon = makeSiteSettings.icons?.icon ?? '/favicon.svg'
 
@@ -37,22 +39,29 @@ export const metadata: Metadata = {
 
   applicationName: title,
 
-  title,
+  title: {
+    default: title,
+    template: `%s | ${title}`,
+  },
 
   description,
 
+  alternates: {
+    canonical: '/',
+  },
+
   keywords: [
     "Martyrs of Uganda Catholic Church",
-    'Catholic Church',
     'Catholic Church Mamprobi',
     'Catholic Church Accra',
     'Catholic Mass Accra',
-    'Catholic community Ghana',
-    'Holy Mass',
+    'Catholic parish Ghana',
+    'Holy Mass Mamprobi',
     'Catholic prayers',
     'Catholic sacraments',
     'Uganda Martyrs',
     'Catholic events Ghana',
+    'Catholic community Accra',
   ],
 
   category: 'religion',
