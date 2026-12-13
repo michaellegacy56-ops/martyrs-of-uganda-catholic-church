@@ -21,7 +21,7 @@ export default async function HomePage() {
               fill
               priority
               sizes="100vw"
-             className="object-cover object-center motion-safe:animate-pulse"
+             className="hero-image object-cover object-center"
             />
 
             <div className="absolute inset-0 bg-gradient-to-r from-[#160f0c]/75 via-[#160f0c]/40 to-[#160f0c]/10" />
