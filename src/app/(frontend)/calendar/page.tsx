@@ -1,9 +1,69 @@
 
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { CalendarExperience } from '@/components/parish/CalendarExperience'
 import { Reveal } from '@/components/parish/Reveal'
 import { getCalendarEntries, getParishPage } from '@/lib/parish-data'
 import { getLiturgicalCalendar } from '@/lib/liturgical-calendar'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const fallbackDescription =
+  "Explore the Catholic liturgical calendar and parish events at Martyrs' of Uganda Catholic Church in Mamprobi, Accra. Follow Catholic seasons, feast days, solemnities and saints."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getParishPage('calendar')
+
+  const pageTitle = page?.title
+    ? `${page.title}${page.accent ? ` ${page.accent}` : ''}`
+    : 'Catholic Liturgical Calendar & Parish Events'
+
+  const description = (
+    page?.introduction || fallbackDescription
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160)
+
+  return {
+    title: pageTitle,
+    description,
+
+    alternates: {
+      canonical: '/calendar',
+    },
+
+    keywords: [
+      'Catholic liturgical calendar Ghana',
+      'Catholic feast days',
+      'Catholic solemnities and saints',
+      'Catholic liturgical seasons',
+      'Catholic parish calendar Accra',
+      'Church events Mamprobi',
+      'Catholic calendar 2026',
+      'Catholic calendar 2027',
+      "Martyrs' of Uganda Catholic Church",
+    ],
+
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: `${siteUrl}/calendar`,
+      siteName: parishName,
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+
+    twitter: {
+      card: 'summary',
+      title: `${pageTitle} | ${parishName}`,
+      description,
+    },
+  }
+}
 
 export default async function CalendarPage() {
   const currentYear = new Date().getUTCFullYear()
