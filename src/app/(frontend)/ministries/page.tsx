@@ -1,9 +1,54 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Arrow } from '@/components/parish/Icons'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Discover Catholic ministries at Martyrs' of Uganda Catholic Church in Mamprobi, Accra. Explore opportunities in liturgy, music, youth fellowship, faith formation, charity and parish service."
+
+export const metadata: Metadata = {
+  title: 'Parish Ministries & Opportunities to Serve',
+  description,
+
+  alternates: {
+    canonical: '/ministries',
+  },
+
+  keywords: [
+    'Catholic ministries Accra',
+    'Catholic church ministries Mamprobi',
+    'Catholic youth fellowship Accra',
+    'Catholic choir Ghana',
+    'Catholic altar servers',
+    'Catholic lectors',
+    'Catholic faith formation',
+    'Church volunteer opportunities Accra',
+    "Martyrs' of Uganda Catholic Church",
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/ministries`,
+    siteName: parishName,
+    title: `Parish Ministries | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `Parish Ministries | ${parishName}`,
+    description,
+  },
+}
 
 const ministries = [
   {
