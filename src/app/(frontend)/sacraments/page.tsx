@@ -1,7 +1,52 @@
 
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Learn about the seven Catholic sacraments at Martyrs' of Uganda Catholic Church in Mamprobi, Accra: Baptism, Confirmation, Eucharist, Reconciliation, Anointing of the Sick, Holy Orders and Matrimony."
+
+export const metadata: Metadata = {
+  title: 'The Seven Catholic Sacraments',
+  description,
+
+  alternates: {
+    canonical: '/sacraments',
+  },
+
+  keywords: [
+    'Catholic sacraments Accra',
+    'Catholic Baptism Mamprobi',
+    'Catholic Confirmation Ghana',
+    'First Holy Communion Accra',
+    'Catholic marriage preparation Ghana',
+    'Catholic Reconciliation',
+    'Anointing of the Sick',
+    'Holy Orders Catholic Church',
+    "Martyrs' of Uganda Catholic Church",
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/sacraments`,
+    siteName: parishName,
+    title: `The Seven Catholic Sacraments | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `The Seven Catholic Sacraments | ${parishName}`,
+    description,
+  },
+}
 
 const sacraments = [
   {
