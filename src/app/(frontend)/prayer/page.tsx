@@ -1,6 +1,54 @@
 
+import type { Metadata } from 'next'
 import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
+
+const description =
+  "Discover traditional Catholic prayers, the Holy Rosary, Divine Mercy Chaplet and Stations of the Cross. Find daily prayers and devotions at Martyrs' of Uganda Catholic Church in Mamprobi, Accra."
+
+export const metadata: Metadata = {
+  title: 'Catholic Prayers, Rosary & Devotions',
+  description,
+
+  alternates: {
+    canonical: '/prayer',
+  },
+
+  keywords: [
+    'Catholic prayers Ghana',
+    'Traditional Catholic prayers',
+    'Our Father prayer',
+    'Hail Mary prayer',
+    'Catholic morning and evening prayers',
+    'Holy Rosary mysteries',
+    'How to pray the Rosary',
+    'Divine Mercy Chaplet',
+    'Stations of the Cross',
+    'Marian prayers and devotions',
+    'Catholic prayer library Accra',
+    "Martyrs' of Uganda Catholic Church",
+  ],
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_GH',
+    url: `${siteUrl}/prayer`,
+    siteName: parishName,
+    title: `Catholic Prayers, Rosary & Devotions | ${parishName}`,
+    description,
+  },
+
+  twitter: {
+    card: 'summary',
+    title: `Catholic Prayers, Rosary & Devotions | ${parishName}`,
+    description,
+  },
+}
 
 const prayerGroups = [
   {
