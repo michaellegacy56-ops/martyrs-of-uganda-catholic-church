@@ -5,10 +5,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Arrow } from '@/components/parish/Icons'
 import { MediaImage } from '@/components/parish/MediaImage'
-import { PageHero } from '@/components/parish/PageHero'
 import { Reveal } from '@/components/parish/Reveal'
 import { getEventBySlug, getEvents } from '@/lib/parish-data'
 import type { Media } from '@/payload-types'
+
+const siteUrl =
+  'https://martyrs-of-uganda-catholic-church.vercel.app'
+
+const parishName = "Martyrs' of Uganda Catholic Church"
 
 export async function generateStaticParams() {
   const events = await getEvents()
@@ -23,12 +27,79 @@ export async function generateMetadata({
   const { slug } = await params
   const event = await getEventBySlug(slug)
 
-  return event
-    ? {
-        title: `${event.title} | Martyrs' of Uganda Catholic Church`,
-        description: event.summary,
-      }
-    : {}
+  if (!event) {
+    return {
+      title: 'Event Not Found',
+      robots: {
+        index: false,
+        follow: false,
+      },
+    }
+  }
+
+  const title = event.title
+  const description = (
+    event.summary ||
+    `${event.title} at ${parishName} in Mamprobi, Accra, Ghana. Explore event details, photographs and videos.`
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160)
+
+  const eventUrl = `${siteUrl}/events/${event.slug}`
+
+  const previewMedia =
+    typeof event.previewImage === 'object' && event.previewImage
+      ? (event.previewImage as Media)
+      : null
+
+  return {
+    title,
+    description,
+
+    alternates: {
+      canonical: `/events/${event.slug}`,
+    },
+
+    keywords: [
+      event.title,
+      event.category,
+      'Catholic parish events Accra',
+      'Church celebrations Mamprobi',
+      'Catholic community Ghana',
+      "Martyrs' of Uganda Catholic Church",
+    ],
+
+    openGraph: {
+      type: 'article',
+      locale: 'en_GH',
+      url: eventUrl,
+      siteName: parishName,
+      title: `${title} | ${parishName}`,
+      description,
+      ...(previewMedia?.url
+        ? {
+            images: [
+              {
+                url: previewMedia.url,
+                alt: `${title} event photograph`,
+              },
+            ],
+          }
+        : {}),
+    },
+
+    twitter: {
+      card: previewMedia?.url ? 'summary_large_image' : 'summary',
+      title: `${title} | ${parishName}`,
+      description,
+      ...(previewMedia?.url
+        ? {
+            images: [previewMedia.url],
+          }
+        : {}),
+    },
+  }
 }
 
 export default async function EventGalleryPage({
