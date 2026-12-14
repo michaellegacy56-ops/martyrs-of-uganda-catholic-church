@@ -5,17 +5,10 @@ import React, { useRef, useState } from 'react'
 
 type EventGalleryUploaderProps = {
   eventID?: string | number
-  initialGallery?: Array<{
-    kind: 'image' | 'video'
-    media: string | number | { id: string | number }
-    caption: string
-  }>
 }
 
 type UploadedMedia = {
   id: string | number
-  mimeType?: string
-  filename?: string
 }
 
 type UploadItem = {
@@ -28,7 +21,6 @@ type UploadItem = {
 
 export function EventGalleryUploader({
   eventID,
-  initialGallery = [],
 }: EventGalleryUploaderProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -69,7 +61,7 @@ export function EventGalleryUploader({
   }
 
   async function uploadFiles() {
-    if (!eventID) {
+    if (!eventID || uploading) {
       setMessage('Save this event before uploading its gallery.')
       return
     }
@@ -95,25 +87,29 @@ export function EventGalleryUploader({
     setUploading(true)
     setMessage('Uploading files...')
 
-    try {
-      const uploaded: Array<{
-        id: string | number
-        kind: 'image' | 'video'
-        caption: string
-      }> = []
+    const uploaded: Array<{
+      id: string | number
+      kind: 'image' | 'video'
+      caption: string
+    }> = []
 
+    const failed: number[] = []
+
+    try {
       for (const { item, index } of pending) {
         setItems((previous) =>
           previous.map((entry, itemIndex) =>
             itemIndex === index
-              ? { ...entry, status: 'uploading' }
+              ? { ...entry, status: 'uploading', error: undefined }
               : entry,
           ),
         )
 
         try {
           const formData = new FormData()
+
           formData.append('file', item.file)
+
           formData.append(
             'data',
             JSON.stringify({
@@ -123,27 +119,26 @@ export function EventGalleryUploader({
             }),
           )
 
-          const mediaResponse = await fetch('/api/media', {
+          const response = await fetch('/api/media', {
             method: 'POST',
             credentials: 'include',
             body: formData,
           })
 
-          const mediaResult = await mediaResponse.json()
+          const result = await response.json()
 
-          if (!mediaResponse.ok) {
+          if (!response.ok) {
             throw new Error(
-              mediaResult.errors?.[0]?.message ||
-                mediaResult.message ||
+              result.errors?.[0]?.message ||
+                result.message ||
                 'Media upload failed.',
             )
           }
 
-          const media: UploadedMedia =
-            mediaResult.doc || mediaResult
+          const media: UploadedMedia = result.doc || result
 
           if (!media.id) {
-            throw new Error('The uploaded media ID was not returned.')
+            throw new Error('Uploaded media ID was not returned.')
           }
 
           uploaded.push({
@@ -162,6 +157,8 @@ export function EventGalleryUploader({
             ),
           )
         } catch (error) {
+          failed.push(index)
+
           setItems((previous) =>
             previous.map((entry, itemIndex) =>
               itemIndex === index
@@ -181,23 +178,25 @@ export function EventGalleryUploader({
 
       if (uploaded.length > 0) {
         const eventResponse = await fetch(
-          `/api/events/${eventID}?depth=0`,
+          `/api/events/${encodeURIComponent(String(eventID))}?depth=0`,
           {
-            method: 'GET',
             credentials: 'include',
           },
         )
 
         if (!eventResponse.ok) {
           throw new Error(
-            'Files uploaded, but the event could not be loaded for attachment. The files remain in the Media Library.',
+            'Media uploaded, but the event could not be loaded. Files remain in the Media Library.',
           )
         }
 
         const eventResult = await eventResponse.json()
-        const existing = Array.isArray(eventResult.gallery)
-          ? eventResult.gallery
-          : []
+
+        const existing = Array.isArray(eventResult.doc?.gallery)
+          ? eventResult.doc.gallery
+          : Array.isArray(eventResult.gallery)
+            ? eventResult.gallery
+            : []
 
         const updatedGallery = [
           ...existing,
@@ -209,7 +208,7 @@ export function EventGalleryUploader({
         ]
 
         const updateResponse = await fetch(
-          `/api/events/${eventID}?depth=0`,
+          `/api/events/${encodeURIComponent(String(eventID))}`,
           {
             method: 'PATCH',
             credentials: 'include',
@@ -223,20 +222,18 @@ export function EventGalleryUploader({
         )
 
         if (!updateResponse.ok) {
+          const result = await updateResponse.json().catch(() => ({}))
+
           throw new Error(
-            'Files uploaded, but attaching them to the event failed. The files remain in the Media Library.',
+            result.errors?.[0]?.message ||
+              result.message ||
+              'Media uploaded, but attaching it to the event failed. Files remain in the Media Library.',
           )
         }
       }
 
-      const failed = items.filter(
-        (item) => item.status === 'error',
-      ).length
-
       setMessage(
-        failed
-          ? `${uploaded.length} file(s) uploaded. ${failed} file(s) failed.`
-          : `${uploaded.length} file(s) uploaded and attached to this event.`,
+        `${uploaded.length} file(s) uploaded and attached. ${failed.length} file(s) failed.`,
       )
     } catch (error) {
       setMessage(
@@ -255,7 +252,7 @@ export function EventGalleryUploader({
         <div>
           <h3>Upload event photographs & videos</h3>
           <p>
-            Select multiple photos and videos. They will be saved
+            Select multiple photographs and videos. Files are saved
             to the Media Library and attached to this event.
           </p>
         </div>
@@ -273,6 +270,7 @@ export function EventGalleryUploader({
         accept="image/*,video/*"
         multiple
         hidden
+        disabled={uploading}
         onChange={(event) => {
           selectFiles(event.target.files)
           event.target.value = ''
@@ -324,15 +322,14 @@ export function EventGalleryUploader({
                 {item.status === 'pending' && 'Waiting to upload'}
                 {item.status === 'uploading' && 'Uploading...'}
                 {item.status === 'done' && 'Uploaded'}
-                {item.status === 'error' &&
-                  `Error: ${item.error}`}
+                {item.status === 'error' && `Error: ${item.error}`}
               </small>
             </div>
           ))}
         </div>
       )}
 
-      {items.length > 0 && (
+      {items.some((item) => item.status === 'pending') && (
         <button
           type="button"
           disabled={!eventID || uploading}
@@ -342,7 +339,7 @@ export function EventGalleryUploader({
         </button>
       )}
 
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status" aria-live="polite">{message}</p>}
     </section>
   )
 }
