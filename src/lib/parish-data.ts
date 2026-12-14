@@ -2,6 +2,7 @@
 import 'server-only'
 import { findBySlug, getPayloadClient } from '@/lib/payload'
 import type { Event, Media, ParishPage } from '@/payload-types'
+import type { Where } from 'payload'
 
 export async function getParishPage(slug: string): Promise<ParishPage | null> {
   return findBySlug('parish-pages', slug, { depth: 2 })
@@ -27,7 +28,7 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
 
 /**
  * Retrieves published past events for the public gallery archive.
- * Pagination and filtering are handled by Payload.
+ * Supports pagination, year, month and text search.
  */
 export async function getGalleryEvents({
   page = 1,
@@ -44,7 +45,7 @@ export async function getGalleryEvents({
 } = {}) {
   const payload = await getPayloadClient()
 
-  const conditions: Record<string, unknown>[] = [
+  const conditions: Where[] = [
     { temporalStatus: { equals: 'past' } },
   ]
 
@@ -54,6 +55,7 @@ export async function getGalleryEvents({
         greater_than_equal: `${year}-01-01T00:00:00.000Z`,
       },
     })
+
     conditions.push({
       startDate: {
         less_than: `${year + 1}-01-01T00:00:00.000Z`,
@@ -70,6 +72,7 @@ export async function getGalleryEvents({
         greater_than_equal: start.toISOString(),
       },
     })
+
     conditions.push({
       startDate: {
         less_than: end.toISOString(),
