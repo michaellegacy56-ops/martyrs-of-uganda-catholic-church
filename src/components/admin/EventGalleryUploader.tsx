@@ -2,14 +2,7 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
-
-type EventGalleryUploaderProps = {
-  eventID?: string | number
-}
-
-type UploadedMedia = {
-  id: string | number
-}
+import { useDocumentInfo } from '@payloadcms/ui'
 
 type UploadItem = {
   file: File
@@ -19,9 +12,12 @@ type UploadItem = {
   error?: string
 }
 
-export function EventGalleryUploader({
-  eventID,
-}: EventGalleryUploaderProps) {
+type UploadedMedia = {
+  id: string | number
+}
+
+export function EventGalleryUploader() {
+  const { id: eventID } = useDocumentInfo()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [items, setItems] = useState<UploadItem[]>([])
@@ -93,7 +89,7 @@ export function EventGalleryUploader({
       caption: string
     }> = []
 
-    const failed: number[] = []
+    let attachmentError = ''
 
     try {
       for (const { item, index } of pending) {
@@ -107,9 +103,7 @@ export function EventGalleryUploader({
 
         try {
           const formData = new FormData()
-
           formData.append('file', item.file)
-
           formData.append(
             'data',
             JSON.stringify({
@@ -157,8 +151,6 @@ export function EventGalleryUploader({
             ),
           )
         } catch (error) {
-          failed.push(index)
-
           setItems((previous) =>
             previous.map((entry, itemIndex) =>
               itemIndex === index
@@ -179,14 +171,12 @@ export function EventGalleryUploader({
       if (uploaded.length > 0) {
         const eventResponse = await fetch(
           `/api/events/${encodeURIComponent(String(eventID))}?depth=0`,
-          {
-            credentials: 'include',
-          },
+          { credentials: 'include' },
         )
 
         if (!eventResponse.ok) {
           throw new Error(
-            'Media uploaded, but the event could not be loaded. Files remain in the Media Library.',
+            'Files uploaded, but the event could not be loaded. Files remain in the Media Library.',
           )
         }
 
@@ -227,20 +217,33 @@ export function EventGalleryUploader({
           throw new Error(
             result.errors?.[0]?.message ||
               result.message ||
-              'Media uploaded, but attaching it to the event failed. Files remain in the Media Library.',
+              'Media uploaded, but attaching it to the event failed.',
           )
         }
       }
 
+      const failed = items.filter(
+        (item) =>
+          item.status === 'error' ||
+          pending.some(
+            ({ item: pendingItem }) =>
+              pendingItem === item &&
+              !uploaded.some(
+                (entry) => entry.caption === item.caption,
+              ),
+          ),
+      ).length
+
       setMessage(
-        `${uploaded.length} file(s) uploaded and attached. ${failed.length} file(s) failed.`,
+        `${uploaded.length} file(s) uploaded. ${failed} file(s) failed.`,
       )
     } catch (error) {
-      setMessage(
+      attachmentError =
         error instanceof Error
           ? error.message
-          : 'Something went wrong while uploading.',
-      )
+          : 'Something went wrong.'
+
+      setMessage(attachmentError)
     } finally {
       setUploading(false)
     }
@@ -250,17 +253,17 @@ export function EventGalleryUploader({
     <section className="event-gallery-uploader">
       <div className="event-gallery-uploader__header">
         <div>
-          <h3>Upload event photographs & videos</h3>
+          <h3>Event Gallery Uploader</h3>
           <p>
-            Select multiple photographs and videos. Files are saved
-            to the Media Library and attached to this event.
+            Upload multiple photographs and videos directly
+            into your parish event gallery.
           </p>
         </div>
       </div>
 
       {!eventID && (
         <p role="alert">
-          Save this event before uploading files.
+          Save this event before uploading its gallery.
         </p>
       )}
 
@@ -339,7 +342,11 @@ export function EventGalleryUploader({
         </button>
       )}
 
-      {message && <p role="status" aria-live="polite">{message}</p>}
+      {message && (
+        <p role="status" aria-live="polite">
+          {message}
+        </p>
+      )}
     </section>
   )
 }
