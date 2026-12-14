@@ -1,7 +1,12 @@
 
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import {
+  useEffect,
+  useState,
+  type ReactNode,
+  type MouseEvent,
+} from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Arrow, Cross, Moon, Sun } from './Icons'
@@ -30,10 +35,14 @@ export function ParishChrome({ children }: { children: ReactNode }) {
   const [themeLoaded, setThemeLoaded] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
+  const [navigationLoading, setNavigationLoading] = useState(false)
+
   const pathname = usePathname()
 
+  // Load the visitor's saved theme.
   useEffect(() => {
     const stored = localStorage.getItem('parish-theme')
+
     const preference = stored
       ? stored === 'dark'
       : window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -42,6 +51,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
     setThemeLoaded(true)
   }, [])
 
+  // Apply and save the selected theme.
   useEffect(() => {
     if (!themeLoaded) return
 
@@ -49,11 +59,14 @@ export function ParishChrome({ children }: { children: ReactNode }) {
     localStorage.setItem('parish-theme', dark ? 'dark' : 'light')
   }, [dark, themeLoaded])
 
+  // Close menus and remove the loading overlay when the new page loads.
   useEffect(() => {
     setMenuOpen(false)
     setMoreOpen(false)
+    setNavigationLoading(false)
   }, [pathname])
 
+  // Close menus with the Escape key.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -67,6 +80,46 @@ export function ParishChrome({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  // Detect internal page navigation.
+  const handleNavigationClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+
+    const target = event.target
+
+    if (!(target instanceof Element)) return
+
+    const anchor = target.closest<HTMLAnchorElement>('a[href]')
+
+    if (
+      !anchor ||
+      anchor.target === '_blank' ||
+      anchor.hasAttribute('download')
+    ) {
+      return
+    }
+
+    const destination = new URL(anchor.href, window.location.href)
+
+    // Ignore external websites and same-page links.
+    if (
+      destination.origin !== window.location.origin ||
+      destination.pathname === pathname
+    ) {
+      return
+    }
+
+    setNavigationLoading(true)
+  }
+
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`)
 
@@ -78,7 +131,42 @@ export function ParishChrome({ children }: { children: ReactNode }) {
     }`
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f3efe7] text-[#231f1b] transition-colors duration-500 dark:bg-[#131311] dark:text-[#f5f0e8]">
+    <div
+      className="min-h-screen overflow-x-hidden bg-[#f3efe7] text-[#231f1b] transition-colors duration-500 dark:bg-[#131311] dark:text-[#f5f0e8]"
+      onClickCapture={handleNavigationClick}
+    >
+      {/* Page navigation loading overlay */}
+      {navigationLoading && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Loading page"
+          className="pointer-events-none fixed inset-0 z-[100] flex min-h-screen flex-col items-center justify-center bg-[#101820] text-white"
+        >
+          <div className="relative mb-8 flex h-20 w-20 items-center justify-center">
+            <div className="absolute inset-0 animate-ping rounded-full border border-amber-400/30" />
+            <div className="absolute inset-1 animate-spin rounded-full border-2 border-amber-400/20 border-t-amber-400" />
+            <Cross className="h-10 w-10 text-amber-400" />
+          </div>
+
+          <h1 className="text-center font-serif text-xl font-semibold tracking-wide sm:text-2xl">
+            Martyrs' of Uganda
+          </h1>
+
+          <p className="mt-2 text-sm uppercase tracking-[0.25em] text-amber-400">
+            Catholic Church
+          </p>
+
+          <div className="mt-10 h-1 w-40 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full w-1/2 animate-pulse rounded-full bg-amber-400" />
+          </div>
+
+          <p className="mt-4 text-xs text-white/50">
+            Preparing your experience...
+          </p>
+        </div>
+      )}
+
       {/* Navigation */}
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto mt-3 grid w-[calc(100%-24px)] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 rounded-[28px] border border-white/50 bg-[#f8f5ee]/95 px-4 py-3 shadow-[0_8px_40px_rgba(34,27,19,.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1c1b18]/95 sm:mt-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:rounded-full">
@@ -99,7 +187,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          {/* Centred desktop navigation */}
+          {/* Desktop navigation */}
           <nav
             aria-label="Main navigation"
             className="hidden items-center justify-center gap-3 xl:gap-5 lg:flex"
@@ -112,11 +200,10 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                 className={navLinkClass(isActive(href))}
               >
                 {label}
+
                 <span
                   className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#8b2635] transition-all duration-300 dark:bg-[#e9bd93] ${
-                    isActive(href)
-                      ? 'w-full'
-                      : 'w-0 group-hover:w-full'
+                    isActive(href) ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
               </Link>
@@ -139,6 +226,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                 )}`}
               >
                 More
+
                 <svg
                   viewBox="0 0 20 20"
                   fill="none"
@@ -154,6 +242,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                     strokeLinejoin="round"
                   />
                 </svg>
+
                 <span
                   className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#8b2635] transition-all duration-300 dark:bg-[#e9bd93] ${
                     moreNav.some(([, href]) => isActive(href))
@@ -178,6 +267,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                         }`}
                       >
                         {label}
+
                         {isActive(href) && (
                           <span className="h-1.5 w-1.5 rounded-full bg-[#8b2635] dark:bg-[#e9bd93]" />
                         )}
@@ -227,6 +317,7 @@ export function ParishChrome({ children }: { children: ReactNode }) {
                     menuOpen ? 'translate-y-1.5 rotate-45' : ''
                   }`}
                 />
+
                 <span
                   className={`absolute left-0 top-3 h-px w-5 bg-current transition ${
                     menuOpen ? '-translate-y-0.5 -rotate-45' : ''
