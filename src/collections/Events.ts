@@ -155,7 +155,7 @@ export const Events: CollectionConfig = {
       admin: {
         initCollapsed: true,
         description:
-          'Attach photographs and videos belonging to this event. Select the media type before choosing a file. You can also use the Media Library to upload files in bulk.',
+          'Attach photographs and videos belonging to this event. Upload files in bulk through the Media Library, then attach them here.',
       },
       access: { update: canEditGalleriesField },
 
@@ -178,30 +178,9 @@ export const Events: CollectionConfig = {
           relationTo: 'media',
           required: true,
           label: 'Select media file',
-
-          filterOptions: ({ siblingData }) => {
-            if (siblingData?.kind === 'image') {
-              return {
-                mimeType: {
-                  contains: 'image',
-                },
-              }
-            }
-
-            if (siblingData?.kind === 'video') {
-              return {
-                mimeType: {
-                  contains: 'video',
-                },
-              }
-            }
-
-            return true
-          },
-
           admin: {
             description:
-              'Only files matching the selected media type will be available.',
+              'Choose an uploaded photo or video from the Media Library.',
           },
         },
 
