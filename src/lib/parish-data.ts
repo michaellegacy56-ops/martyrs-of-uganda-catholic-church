@@ -25,6 +25,81 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
   return findBySlug('events', slug, { depth: 2 })
 }
 
+/**
+ * Retrieves published past events for the public gallery archive.
+ * Pagination and filtering are handled by Payload.
+ */
+export async function getGalleryEvents({
+  page = 1,
+  limit = 12,
+  year,
+  month,
+  search,
+}: {
+  page?: number
+  limit?: number
+  year?: number
+  month?: number
+  search?: string
+} = {}) {
+  const payload = await getPayloadClient()
+
+  const conditions: Record<string, unknown>[] = [
+    { temporalStatus: { equals: 'past' } },
+  ]
+
+  if (year) {
+    conditions.push({
+      startDate: {
+        greater_than_equal: `${year}-01-01T00:00:00.000Z`,
+      },
+    })
+    conditions.push({
+      startDate: {
+        less_than: `${year + 1}-01-01T00:00:00.000Z`,
+      },
+    })
+  }
+
+  if (month && year) {
+    const start = new Date(Date.UTC(year, month - 1, 1))
+    const end = new Date(Date.UTC(year, month, 1))
+
+    conditions.push({
+      startDate: {
+        greater_than_equal: start.toISOString(),
+      },
+    })
+    conditions.push({
+      startDate: {
+        less_than: end.toISOString(),
+      },
+    })
+  }
+
+  if (search?.trim()) {
+    conditions.push({
+      or: [
+        { title: { contains: search.trim() } },
+        { location: { contains: search.trim() } },
+        { category: { contains: search.trim() } },
+      ],
+    })
+  }
+
+  return payload.find({
+    collection: 'events',
+    overrideAccess: false,
+    depth: 2,
+    page,
+    limit,
+    sort: '-startDate',
+    where: {
+      and: conditions,
+    },
+  })
+}
+
 export async function getLiturgies() {
   const payload = await getPayloadClient()
 
