@@ -1,9 +1,11 @@
 
 import type { CollectionConfig } from 'payload'
+
 import {
   revalidateEditorial,
   revalidateEditorialDelete,
 } from '@/hooks/revalidateParish'
+
 import {
   canEditEvents,
   canEditEventsField,
@@ -139,6 +141,7 @@ export const Events: CollectionConfig = {
         mimeType: { contains: 'image' },
       },
       admin: {
+        position: 'sidebar',
         description:
           'Choose the cover photograph displayed on the public event card.',
       },
@@ -155,7 +158,12 @@ export const Events: CollectionConfig = {
       admin: {
         initCollapsed: true,
         description:
-          'Attach photographs and videos belonging to this event. Upload files in bulk through the Media Library, then attach them here.',
+          'Upload multiple event photographs and videos using the uploader, or attach existing files from the Media Library.',
+        components: {
+          beforeInput: [
+            '@/components/admin/EventGalleryUploader#EventGalleryUploader',
+          ],
+        },
       },
       access: { update: canEditGalleriesField },
 
@@ -191,7 +199,7 @@ export const Events: CollectionConfig = {
           label: 'Photo or video caption',
           admin: {
             description:
-              'Write a short description that visitors will see with this item.',
+              'Write a short description visitors will see with this item.',
           },
         },
       ],
